@@ -1,3 +1,5 @@
+import { MicrobialTestResultDto } from "../diagnose/types";
+
 export type Gender = "Male" | "Female";
 
 export type TreatmentOutcome = "InTreatment" | "Recovered" | "Death" | "OutOfScope";
@@ -171,7 +173,7 @@ export interface ParsedDiagnosis {
     missingVariables: DiagnosisMissingVariable[];
     isPatientPregnantOrInLactationPhase: boolean;
     otherInfections: string[];
-    microbialTestResults: unknown[];
+    microbialTestResults: MicrobialTestResultDto[];
     allergy: {
         type: string;
         allergicAntibiotics: PlanMedicineItem[];

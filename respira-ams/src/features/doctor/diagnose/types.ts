@@ -168,9 +168,9 @@ export interface TreatmentProtocolDto {
 
 export interface MicrobialTestResultDto {
 	sampleType?: number | string;
-	micCategory: MicCategory;
+	category: MicCategory;
 	pathogen: DiagnosePathogenDto;
-	susceptibleAntibiotics?: ProtocolMedicineDto[];
+	antibiotics?: ProtocolMedicineDto[];
 }
 
 export interface DiagnosisResultDto {

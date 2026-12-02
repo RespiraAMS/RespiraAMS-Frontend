@@ -642,7 +642,31 @@ export function DiagnoseResultView({
                                         >
                                             {item.pathogen?.name} —{' '}
                                             {getSampleTypeLabel(item.sampleType, t)} (
-                                            {getLocalizedMicLabel(item.micCategory)})
+                                            {getLocalizedMicLabel(item.category)}) —{' '}
+                                            {item.antibiotics && item.antibiotics.length > 0
+                                                ? item.antibiotics.map((ab) => (
+                                                    <span
+                                                        key={ab.name}
+                                                        className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted px-3 py-1 text-xs font-semibold text-foreground"
+                                                    >
+                                                        {ab.name}
+                                                        <Badge
+                                                            className={cn(
+                                                            'text-[10px] uppercase',
+                                                            AWARE_BADGE_STYLES[
+                                                                ab.classification
+                                                            ] ||
+                                                            AWARE_BADGE_STYLES.Unclassified,
+                                                            )}
+                                                        >
+                                                            {getLocalizedAwareLabel(
+                                                                ab.classification,
+                                                            )}
+                                                        </Badge>
+                                                    </span>
+                                                    )
+                                                )
+                                            : null}
                                         </div>
                                     ))
                                 )}
