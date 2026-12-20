@@ -864,6 +864,23 @@ export function PatientDetail({ id, isHeadDepartmentDoctor = false }: PatientDet
 											<div className="flex items-center gap-1.5">
 												<Clock className="w-3.5 h-3.5" />
 												<span>
+													{tDetail.rich("plansSection.createdAt", {
+														time: formatDateTimeLocalized(
+															plan.createdAt,
+															notDischargedLabel,
+															locale
+														),
+														strong: (chunks) => (
+															<strong className="text-foreground font-medium">
+																{chunks}
+															</strong>
+														),
+													})}
+												</span>
+											</div>
+											<div className="flex items-center gap-1.5">
+												<Clock className="w-3.5 h-3.5" />
+												<span>
 													{tDetail.rich("plansSection.updatedAt", {
 														time: formatDateTimeLocalized(
 															plan.updatedAt,

@@ -54,6 +54,7 @@ export interface PatientTreatmentPlanItem {
     id: string;
     adherenceState: AdherenceState;
     treatmentPlanStatus: TreatmentPlanStatus;
+    createdAt: string;
     updatedAt: string;
 }
 

@@ -1401,6 +1401,7 @@
                     "statusInProgress": "Đang tiến hành",
                     "statusClosed": "Đã đóng",
                     "reviewAdherenceTitle": "Đánh giá tuân thủ phác đồ",
+                    "createdAt": "Tạo lúc: <strong>{time}</strong>",
                     "updatedAt": "Cập nhật lúc: <strong>{time}</strong>",
                     "closePlanButton": "Đóng phác đồ",
                     "viewDetailButton": "Xem chi tiết phác đồ →"

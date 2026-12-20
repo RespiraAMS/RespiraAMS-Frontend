@@ -1401,6 +1401,7 @@
                     "statusInProgress": "In Progress",
                     "statusClosed": "Closed",
                     "reviewAdherenceTitle": "Evaluate regimen adherence",
+                    "createdAt": "Created at: <strong>{time}</strong>",
                     "updatedAt": "Updated at: <strong>{time}</strong>",
                     "closePlanButton": "Close Regimen",
                     "viewDetailButton": "View regimen details →"
