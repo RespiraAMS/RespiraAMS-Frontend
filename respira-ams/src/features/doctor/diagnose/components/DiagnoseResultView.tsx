@@ -119,7 +119,7 @@ export function DiagnoseResultView({
         try {
             await confirmTreatmentMutation.mutateAsync({
                 patientId,
-                diagnosis,
+                diagnosisId: diagnosis.diagnosisId,
                 medicines: medicineIds,
                 reasonForMedicineChoice: reason,
             });
@@ -285,10 +285,12 @@ export function DiagnoseResultView({
                                     {t('result.stratification.scoringMetricsTitle')}
                                 </div>
                                 {diagnosis.metricsSeverityDiagnosis.map((m) => {
-                                    const totalScore = m.evidences.reduce(
-                                        (sum, ev) => sum + (ev.score || 0),
-                                        0,
-                                    );
+                                    const totalScore =
+                                        m.score ??
+                                        m.evidences.reduce(
+                                            (sum, ev) => sum + (ev.score || 0),
+                                            0,
+                                        );
                                     return (
                                         <div
                                             key={m.code}

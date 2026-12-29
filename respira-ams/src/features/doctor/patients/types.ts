@@ -142,6 +142,7 @@ export interface MetricSeverityDiagnosis {
     code: string;
     severity: string;
     treatmentSite: string;
+    score?: number | null;
     evidences: DiagnosisEvidence[];
 }
 
@@ -189,7 +190,7 @@ export interface TreatmentPlanDetail {
         name: string;
     };
     doctorId: string;
-    diagnosis: string;
+    diagnosisId: string;
     medicines: PlanMedicineItem[];
     reasonForMedicineChoice: string | null;
     adherenceState: AdherenceState;

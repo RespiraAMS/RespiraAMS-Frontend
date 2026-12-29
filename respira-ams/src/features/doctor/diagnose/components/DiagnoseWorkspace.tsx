@@ -26,10 +26,8 @@ import type {
 	SubmitDiagnosisRequest,
 	SubmitErrorInfo,
 } from "../types";
-import {
-	normalizeObservationErrorDetails,
-	parseDiagnosisJson,
-} from "../validation";
+import { mapDiagnosisSnapshotToResult } from "../diagnosis-adapter";
+import { normalizeObservationErrorDetails } from "../validation";
 import { PatientContextHeader } from "./PatientContextHeader";
 import { CreatePatientModal } from "./CreatePatientModal";
 import { DiagnoseAssessmentForm } from "./DiagnoseAssessmentForm";
@@ -96,12 +94,27 @@ export function DiagnoseWorkspace() {
 				if (Array.isArray(plans) && plans.length > 0) {
 					const lastPlan = plans[plans.length - 1];
 					if (lastPlan?.id) {
-						const planDetail = await diagnoseApi.getTreatmentPlanDetail(
-							lastPlan.id
-						);
-						if (!active) return;
-						const parsedDiag = parseDiagnosisJson(planDetail.diagnosis);
-						setPreviousDiagnosis(parsedDiag);
+						try {
+							const planDetail =
+								await diagnoseApi.getTreatmentPlanDetail(
+									lastPlan.id
+								);
+							if (!active) return;
+							if (planDetail?.diagnosisId) {
+								const snapshot =
+									await diagnoseApi.getDiagnosisById(
+										planDetail.diagnosisId
+									);
+								if (!active) return;
+								setPreviousDiagnosis(
+									mapDiagnosisSnapshotToResult(snapshot)
+								);
+							}
+						} catch {
+							// Previous diagnosis is optional; ignore lookup
+							// failures (for example plans created before the
+							// diagnosis snapshot was persisted).
+						}
 					}
 				}
 			} catch (err) {
@@ -154,8 +167,8 @@ export function DiagnoseWorkspace() {
 		setSubmitError(null);
 		setIsSubmitErrorOpen(false);
 		try {
-			const result = await diagnoseApi.submitDiagnosis(payload);
-			setDiagnosisResult(result);
+			const snapshot = await diagnoseApi.submitDiagnosis(payload);
+			setDiagnosisResult(mapDiagnosisSnapshotToResult(snapshot));
 			return null;
 		} catch (err) {
 			const message =

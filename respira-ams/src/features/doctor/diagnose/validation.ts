@@ -57,15 +57,6 @@ export function calculateAge(dateOfBirth?: string): number | undefined {
 	return age >= 0 ? age : undefined;
 }
 
-export function parseDiagnosisJson(rawDiagnosis?: string | null): DiagnosisResultDto | null {
-	if (!rawDiagnosis || typeof rawDiagnosis !== "string") return null;
-	try {
-		return JSON.parse(rawDiagnosis) as DiagnosisResultDto;
-	} catch {
-		return null;
-	}
-}
-
 /**
  * Normalize the `detail` payload of a diagnose API error into a map of
  * clinical variable id -> validation message.

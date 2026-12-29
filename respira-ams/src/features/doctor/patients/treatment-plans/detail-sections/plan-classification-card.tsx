@@ -8,7 +8,7 @@ import { type ParsedDiagnosis } from "../../types";
 import { translateSeverity, translateSite } from "../treatment-plan-utils";
 
 const KNOWN_SEVERITIES = new Set(["Mild", "Moderate", "Severe", "Critical"]);
-const KNOWN_SITES = new Set(["Outpatient", "Inpatient", "ICU"]);
+const KNOWN_SITES = new Set(["Outpatient", "Inpatient", "ICU", "IntensiveCareUnit"]);
 
 interface PlanClassificationCardProps {
 	diagnosis: ParsedDiagnosis;

@@ -25,10 +25,9 @@ export function PlanSeverityMetricsCard({ metrics }: PlanSeverityMetricsCardProp
 
 			<div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
 				{metrics.map((metric) => {
-					const totalScore = metric.evidences.reduce(
-						(acc, ev) => acc + (ev.score || 0),
-						0
-					);
+					const totalScore =
+						metric.score ??
+						metric.evidences.reduce((acc, ev) => acc + (ev.score || 0), 0);
 					const matchedCriteria = metric.evidences.filter(
 						(ev) => ev.evaluatedValue === true
 					);

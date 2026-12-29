@@ -10,6 +10,7 @@ import {
     updateNextOfKin,
     deleteNextOfKin,
     getTreatmentPlanDetail,
+    getDiagnosisById,
     closeTreatmentPlan,
     reviewTreatmentPlan,
 } from "./api";
@@ -38,6 +39,12 @@ export const treatmentPlanKeys = {
     detail: (id: string) => [...treatmentPlanKeys.details(), id] as const,
 };
 
+export const diagnosisKeys = {
+    all: ["diagnoses"] as const,
+    details: () => [...diagnosisKeys.all, "detail"] as const,
+    detail: (id: string) => [...diagnosisKeys.details(), id] as const,
+};
+
 export function usePatientsList(
     page: number,
     pageSize: number,
@@ -63,6 +70,16 @@ export function useTreatmentPlanDetail(id: string | null) {
         queryKey: treatmentPlanKeys.detail(id ?? ""),
         queryFn: () => getTreatmentPlanDetail(id!),
         enabled: !!id,
+    });
+}
+
+export function useDiagnosisDetail(id: string | null | undefined) {
+    return useQuery({
+        queryKey: diagnosisKeys.detail(id ?? ""),
+        queryFn: () => getDiagnosisById(id!),
+        enabled: !!id,
+        staleTime: 5 * 60 * 1000,
+        retry: 1,
     });
 }
 

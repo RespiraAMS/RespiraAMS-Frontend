@@ -1275,7 +1275,8 @@
                 "treatmentSite": {
                     "Outpatient": "Ngoại trú",
                     "Inpatient": "Nội trú",
-                    "ICU": "Hồi sức tích cực (ICU)"
+                    "ICU": "Hồi sức tích cực (ICU)",
+                    "IntensiveCareUnit": "Hồi sức tích cực (ICU)"
                 },
                 "classification": {
                     "title": "Phân loại",
@@ -1330,7 +1331,17 @@
                 },
                 "detailDialog": {
                     "title": "Chi tiết Kế hoạch điều trị",
-                    "loadError": "Không thể tải dữ liệu chi tiết kế hoạch điều trị."
+                    "loadError": "Không thể tải dữ liệu chi tiết kế hoạch điều trị.",
+                    "patientLabel": "Bệnh nhân:",
+                    "doctorLabel": "Bác sĩ thực hiện:",
+                    "doctorLoading": "Đang tải...",
+                    "doctorFallback": "BS ({id}...)",
+                    "statusLabel": "Trạng thái:",
+                    "statusInProgress": "Đang tiến hành",
+                    "statusClosed": "Đã đóng",
+                    "adherenceLabel": "Tuân thủ:",
+                    "diagnosisLoading": "Đang tải chẩn đoán...",
+                    "diagnosisError": "Không thể tải dữ liệu chẩn đoán."
                 }
             },
             "detail": {

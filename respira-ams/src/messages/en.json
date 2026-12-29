@@ -1275,7 +1275,8 @@
                 "treatmentSite": {
                     "Outpatient": "Outpatient",
                     "Inpatient": "Inpatient",
-                    "ICU": "Intensive Care Unit (ICU)"
+                    "ICU": "Intensive Care Unit (ICU)",
+                    "IntensiveCareUnit": "Intensive Care Unit (ICU)"
                 },
                 "classification": {
                     "title": "Classification",
@@ -1330,7 +1331,17 @@
                 },
                 "detailDialog": {
                     "title": "Treatment Plan Details",
-                    "loadError": "Unable to load treatment plan details."
+                    "loadError": "Unable to load treatment plan details.",
+                    "patientLabel": "Patient:",
+                    "doctorLabel": "Attending doctor:",
+                    "doctorLoading": "Loading...",
+                    "doctorFallback": "Dr. ({id}...)",
+                    "statusLabel": "Status:",
+                    "statusInProgress": "In progress",
+                    "statusClosed": "Closed",
+                    "adherenceLabel": "Adherence:",
+                    "diagnosisLoading": "Loading diagnosis...",
+                    "diagnosisError": "Unable to load diagnosis data."
                 }
             },
             "detail": {
