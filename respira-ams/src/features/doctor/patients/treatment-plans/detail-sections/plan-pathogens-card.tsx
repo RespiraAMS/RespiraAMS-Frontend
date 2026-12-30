@@ -29,9 +29,9 @@ export function PlanPathogensCard({
 						<AlertTriangle className="w-3.5 h-3.5" /> {t("highRiskLabel")}
 					</span>
 					<div className="flex flex-wrap gap-1.5">
-						{heavySuspected.map((p) => (
+						{heavySuspected.map((p, idx) => (
 							<span
-								key={p.id}
+								key={`${p.id}-${idx}`}
 								className="px-2.5 py-1 rounded-md text-xs font-semibold bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-500/30"
 							>
 								{p.name}
@@ -47,9 +47,9 @@ export function PlanPathogensCard({
 						{t("worthSuspectedLabel")}
 					</span>
 					<div className="flex flex-wrap gap-1.5">
-						{worthSuspected.map((p) => (
+						{worthSuspected.map((p, idx) => (
 							<Badge
-								key={p.id}
+								key={`${p.id}-${idx}`}
 								variant="outline"
 								className="font-normal text-xs border-border text-foreground bg-background/50"
 							>

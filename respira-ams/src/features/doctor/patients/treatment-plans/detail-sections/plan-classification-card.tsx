@@ -72,9 +72,9 @@ export function PlanClassificationCard({ diagnosis }: PlanClassificationCardProp
 						{t("classification.otherInfectionsLabel")}
 					</span>
 					<div className="flex flex-wrap gap-1.5">
-						{diagnosis.otherInfections.map((inf) => (
+						{diagnosis.otherInfections.map((inf, idx) => (
 							<Badge
-								key={inf}
+								key={`${inf}-${idx}`}
 								variant="secondary"
 								className="text-[11px] bg-secondary text-secondary-foreground"
 							>

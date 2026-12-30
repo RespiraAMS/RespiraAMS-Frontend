@@ -55,6 +55,26 @@ function toEvaluatedBoolean(
 	return primitive.trim() !== "";
 }
 
+/**
+ * Remove duplicate entries by `id` while keeping the original order. The
+ * backend can emit the same pathogen more than once when several protocols
+ * contribute the same suspected pathogen.
+ */
+function uniqueById<T extends { id?: string | null }>(
+	items: T[] | null | undefined
+): T[] {
+	const list = items ?? [];
+	const seen = new Set<string>();
+	const result: T[] = [];
+	for (const item of list) {
+		const id = item.id ?? "";
+		if (id && seen.has(id)) continue;
+		if (id) seen.add(id);
+		result.push(item);
+	}
+	return result;
+}
+
 export function mapEvidenceSnapshot(ev: EvidenceSnapshot): EvidenceDto {
 	return {
 		source: ev.source,
@@ -101,7 +121,7 @@ export function mapDiagnosisSnapshotToResult(
 		evidences: (metric.evidences ?? []).map(mapEvidenceSnapshot),
 	}));
 
-	const protocols: TreatmentProtocolDto[] = (result.protocols ?? []).map(
+	const protocols: TreatmentProtocolDto[] = uniqueById(result.protocols).map(
 		(protocol) => ({
 			id: protocol.id,
 			severity: protocol.severity,
@@ -122,10 +142,10 @@ export function mapDiagnosisSnapshotToResult(
 		treatmentSite: result.treatmentSite,
 		egfr: result.egfr ?? null,
 		metricsSeverityDiagnosis,
-		worthSuspected: result.worthSuspected ?? [],
-		heavySuspected: result.heavySuspected ?? [],
+		worthSuspected: uniqueById(result.worthSuspected),
+		heavySuspected: uniqueById(result.heavySuspected),
 		evidences: (result.evidences ?? []).map(mapEvidenceSnapshot),
-		missingVariables: (result.missingVariables ?? []).map((mv) => ({
+		missingVariables: uniqueById(result.missingVariables).map((mv) => ({
 			id: mv.id,
 			name: mv.name,
 			code: mv.code,

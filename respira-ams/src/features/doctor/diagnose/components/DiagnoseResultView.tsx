@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { AlertTriangle, ChevronDown, ChevronUp, Loader2 } from 'lucide-react';
+import { AlertTriangle, ChevronDown, ChevronUp, ExternalLink, Loader2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
@@ -69,6 +69,8 @@ export function DiagnoseResultView({
     const [customError, setCustomError] = useState<string | null>(null);
 
     const [showGroupWarningModal, setShowGroupWarningModal] = useState(false);
+    const [protocolSearch, setProtocolSearch] = useState('');
+    const [showProtocolReserveModal, setShowProtocolReserveModal] = useState(false);
 
     const [showWorthSuspected, setShowWorthSuspected] = useState(false);
     const [showEvidences, setShowEvidences] = useState(false);
@@ -77,26 +79,85 @@ export function DiagnoseResultView({
     const [isConfirming, setIsConfirming] = useState(false);
     const confirmTreatmentMutation = useConfirmTreatmentMutation();
 
+    const getAntibioticHref = (name: string) =>
+        `/doctor/antibiotics/${encodeURIComponent(name)}`;
+
+    const allergicIds = useMemo(() => {
+        if (diagnosis.allergy?.type !== 'Yes') return new Set<string>();
+        return new Set(diagnosis.allergy.allergicAntibiotics.map((a) => a.id));
+    }, [diagnosis.allergy]);
+
+    const availableAntibiotics = useMemo(
+        () => allAntibiotics.filter((ab) => !allergicIds.has(ab.id)),
+        [allAntibiotics, allergicIds],
+    );
+
     const filteredCustomAntibiotics = useMemo(() => {
         const q = customSearch.trim().toLowerCase();
-        if (!q) return allAntibiotics;
-        return allAntibiotics.filter(
+        if (!q) return availableAntibiotics;
+        return availableAntibiotics.filter(
             (ab) =>
                 ab.name.toLowerCase().includes(q) ||
                 ab.antibioticGroupName.toLowerCase().includes(q) ||
                 ab.classification.toLowerCase().includes(q),
         );
-    }, [allAntibiotics, customSearch]);
+    }, [availableAntibiotics, customSearch]);
 
     const selectedCustomAntibiotics = useMemo(
-        () => allAntibiotics.filter((ab) => customMedicineIds.has(ab.id)),
-        [allAntibiotics, customMedicineIds],
+        () => availableAntibiotics.filter((ab) => customMedicineIds.has(ab.id)),
+        [availableAntibiotics, customMedicineIds],
     );
 
-    const hasReserveSelected = useMemo(
+    const selectedProtocolCombo = useMemo(() => {
+        if (!selectedProtocolKey) return null;
+        for (const protocol of diagnosis.protocols ?? []) {
+            for (let cIdx = 0; cIdx < protocol.medicines.length; cIdx += 1) {
+                if (`${protocol.id}-${cIdx}` === selectedProtocolKey) {
+                    return protocol.medicines[cIdx];
+                }
+            }
+        }
+        return null;
+    }, [diagnosis.protocols, selectedProtocolKey]);
+
+    const hasReserveProtocol = useMemo(
+        () => (selectedProtocolCombo ?? []).some((ab) => ab.classification === 'Reserve'),
+        [selectedProtocolCombo],
+    );
+
+    const hasReserveCustom = useMemo(
         () => selectedCustomAntibiotics.some((ab) => ab.classification === 'Reserve'),
         [selectedCustomAntibiotics],
     );
+
+    const protocolGroups = useMemo(() => {
+        const q = protocolSearch.trim().toLowerCase();
+        return (diagnosis.protocols ?? [])
+            .map((protocol) => ({
+                protocol,
+                combos: protocol.medicines
+                    .map((combo, cIdx) => ({ combo, cIdx }))
+                    .filter(
+                        ({ combo }) =>
+                            !q ||
+                            combo.some(
+                                (med) =>
+                                    med.name.toLowerCase().includes(q) ||
+                                    med.classification.toLowerCase().includes(q),
+                            ),
+                    ),
+            }))
+            .filter((group) => group.combos.length > 0);
+    }, [diagnosis.protocols, protocolSearch]);
+
+    const sortedEvidences = useMemo(() => {
+        const list = diagnosis.evidences ?? [];
+        return [...list].sort(
+            (a, b) =>
+                Number(b.evaluatedValue === true) -
+                Number(a.evaluatedValue === true),
+        );
+    }, [diagnosis.evidences]);
 
     const getLocalizedAwareLabel = (classification: AwareClassification) =>
         classification in AWARE_LABELS
@@ -131,8 +192,20 @@ export function DiagnoseResultView({
         }
     };
 
+    const handleSelectProtocol = (optionKey: string, comboIds: string[]) => {
+        setSelectedProtocolKey(optionKey);
+        setSelectedProtocolMedicineIds(comboIds);
+        setCustomMedicineIds(new Set());
+        setCustomReason('');
+        setCustomError(null);
+    };
+
     const handleConfirmProtocol = async () => {
         if (selectedProtocolMedicineIds.length === 0) return;
+        if (hasReserveProtocol) {
+            setShowProtocolReserveModal(true);
+            return;
+        }
         await executeConfirmTreatment(selectedProtocolMedicineIds, null);
     };
 
@@ -284,7 +357,12 @@ export function DiagnoseResultView({
                                 <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                                     {t('result.stratification.scoringMetricsTitle')}
                                 </div>
-                                {diagnosis.metricsSeverityDiagnosis.map((m) => {
+                                {diagnosis.metricsSeverityDiagnosis.map((m, mIdx) => {
+                                    const isMajorMinor =
+                                        m.kind === 'MajorMinor' ||
+                                        (m.score == null &&
+                                            (m.majorMatched != null ||
+                                                m.minorMatched != null));
                                     const totalScore =
                                         m.score ??
                                         m.evidences.reduce(
@@ -293,7 +371,7 @@ export function DiagnoseResultView({
                                         );
                                     return (
                                         <div
-                                            key={m.code}
+                                            key={`${m.code}-${mIdx}`}
                                             className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-muted/20 px-3.5 py-2.5 text-xs"
                                         >
                                             <div className="flex items-center gap-2">
@@ -306,9 +384,20 @@ export function DiagnoseResultView({
                                             </div>
                                             <div className="flex items-center gap-2 font-semibold text-muted-foreground">
                                                 <span>
-                                                    {t('result.stratification.totalScore', {
-                                                        score: totalScore,
-                                                    })}
+                                                    {isMajorMinor
+                                                        ? t(
+                                                              'result.stratification.majorMinorSummary',
+                                                              {
+                                                                  major:
+                                                                      m.majorMatched ?? 0,
+                                                                  minor:
+                                                                      m.minorMatched ?? 0,
+                                                              },
+                                                          )
+                                                        : t(
+                                                              'result.stratification.totalScore',
+                                                              { score: totalScore },
+                                                          )}
                                                 </span>
                                                 <span>•</span>
                                                 <span>
@@ -333,9 +422,9 @@ export function DiagnoseResultView({
                                 </Badge>
                             </div>
                             <div className="flex flex-wrap gap-1.5">
-                                {diagnosis.missingVariables.map((mv) => (
+                                {diagnosis.missingVariables.map((mv, idx) => (
                                     <Badge
-                                        key={mv.id}
+                                        key={`${mv.id}-${idx}`}
                                         variant="outline"
                                         className="border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300"
                                     >
@@ -359,9 +448,9 @@ export function DiagnoseResultView({
                             </div>
                             {diagnosis.heavySuspected?.length > 0 ? (
                                 <div className="mt-2 flex flex-wrap gap-1.5">
-                                    {diagnosis.heavySuspected.map((p) => (
+                                    {diagnosis.heavySuspected.map((p, idx) => (
                                         <Badge
-                                            key={p.id}
+                                            key={`${p.id}-${idx}`}
                                             variant="outline"
                                             className="border-border bg-background text-foreground"
                                         >
@@ -395,8 +484,11 @@ export function DiagnoseResultView({
                             </button>
                             {showWorthSuspected && (
                                 <div className="mt-2.5 flex flex-wrap gap-1.5">
-                                    {diagnosis.worthSuspected.map((p) => (
-                                        <Badge key={p.id} variant="secondary">
+                                    {diagnosis.worthSuspected.map((p, idx) => (
+                                        <Badge
+                                            key={`${p.id}-${idx}`}
+                                            variant="secondary"
+                                        >
                                             {p.name}
                                         </Badge>
                                     ))}
@@ -422,15 +514,33 @@ export function DiagnoseResultView({
                             </Badge>
                         </div>
 
+                        <Input
+                            type="search"
+                            value={protocolSearch}
+                            onChange={(e) => setProtocolSearch(e.target.value)}
+                            placeholder={t('result.protocols.searchPlaceholder')}
+                            className="bg-background text-foreground border-input"
+                        />
+
+                        {customMedicineIds.size > 0 && (
+                            <div className="rounded-lg border border-sky-500/30 bg-sky-500/10 p-3 text-xs font-medium text-sky-800 dark:text-sky-300">
+                                {t('result.protocols.customSelectedHint')}
+                            </div>
+                        )}
+
                         {!diagnosis.protocols || diagnosis.protocols.length === 0 ? (
                             <p className="text-xs italic text-muted-foreground">
                                 {t('result.protocols.empty')}
                             </p>
+                        ) : protocolGroups.length === 0 ? (
+                            <p className="text-xs italic text-muted-foreground">
+                                {t('result.protocols.searchEmpty')}
+                            </p>
                         ) : (
                             <div className="space-y-4 max-h-96 overflow-y-auto pr-1">
-                                {diagnosis.protocols.map((protocol, pIdx) => (
+                                {protocolGroups.map(({ protocol, combos }, pIdx) => (
                                     <div
-                                        key={protocol.id}
+                                        key={`${protocol.id}-${pIdx}`}
                                         className="rounded-lg border border-border bg-muted/20 p-4 space-y-3"
                                     >
                                         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -454,24 +564,35 @@ export function DiagnoseResultView({
                                         </div>
 
                                         <div className="space-y-2">
-                                            {protocol.medicines.map((combo, cIdx) => {
+                                            {combos.map(({ combo, cIdx }) => {
                                                 const optionKey = `${protocol.id}-${cIdx}`;
                                                 const isSelected =
                                                     selectedProtocolKey === optionKey;
                                                 const comboIds = combo.map((m) => m.id);
 
                                                 return (
-                                                    <button
+                                                    <div
                                                         key={optionKey}
-                                                        type="button"
-                                                        onClick={() => {
-                                                            setSelectedProtocolKey(optionKey);
-                                                            setSelectedProtocolMedicineIds(
-                                                                comboIds,
-                                                            );
+                                                        role="button"
+                                                        tabIndex={0}
+                                                        onClick={() =>
+                                                            handleSelectProtocol(optionKey, comboIds)
+                                                        }
+                                                        onKeyDown={(e) => {
+                                                            if (
+                                                                e.key === 'Enter' ||
+                                                                e.key === ' '
+                                                            ) {
+                                                                e.preventDefault();
+                                                                handleSelectProtocol(
+                                                                    optionKey,
+                                                                    comboIds,
+                                                                );
+                                                            }
                                                         }}
                                                         className={cn(
-                                                            'w-full rounded-lg border p-3 text-left transition',
+                                                            'w-full cursor-pointer rounded-lg border p-3 text-left transition',
+                                                            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
                                                             isSelected
                                                                 ? 'border-primary bg-primary/10 dark:bg-primary/15 ring-1 ring-primary'
                                                                 : 'border-border bg-background hover:border-primary/50',
@@ -503,7 +624,20 @@ export function DiagnoseResultView({
                                                                         </span>
                                                                     )}
                                                                     <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted px-3 py-1 text-xs font-semibold text-foreground">
-                                                                        {med.name}
+                                                                        <a
+                                                                            href={getAntibioticHref(
+                                                                                med.name,
+                                                                            )}
+                                                                            target="_blank"
+                                                                            rel="noopener noreferrer"
+                                                                            onClick={(e) =>
+                                                                                e.stopPropagation()
+                                                                            }
+                                                                            className="inline-flex items-center gap-1 hover:text-primary hover:underline"
+                                                                        >
+                                                                            {med.name}
+                                                                            <ExternalLink className="h-3 w-3" />
+                                                                        </a>
                                                                         <Badge
                                                                             className={cn(
                                                                                 'text-[10px] uppercase',
@@ -522,12 +656,23 @@ export function DiagnoseResultView({
                                                                 </React.Fragment>
                                                             ))}
                                                         </div>
-                                                    </button>
+                                                    </div>
                                                 );
                                             })}
                                         </div>
                                     </div>
                                 ))}
+                            </div>
+                        )}
+
+                        {hasReserveProtocol && (
+                            <div className="flex items-start gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-xs font-medium text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300">
+                                <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
+                                <span>
+                                    {t.rich('result.protocols.reserveWarning', {
+                                        bold: (chunks) => <strong>{chunks}</strong>,
+                                    })}
+                                </span>
                             </div>
                         )}
 
@@ -582,7 +727,7 @@ export function DiagnoseResultView({
 
                         {showEvidences && (
                             <div className="max-h-96 space-y-2 overflow-y-auto rounded-lg border border-dashed border-border bg-muted/20 p-3">
-                                {diagnosis.evidences.map((ev, i) => (
+                                {sortedEvidences.map((ev, i) => (
                                     <div
                                         key={i}
                                         className="rounded-md border border-border bg-background p-3 text-xs space-y-1"
@@ -646,9 +791,9 @@ export function DiagnoseResultView({
                                             {getSampleTypeLabel(item.sampleType, t)} (
                                             {getLocalizedMicLabel(item.category)}) —{' '}
                                             {item.antibiotics && item.antibiotics.length > 0
-                                                ? item.antibiotics.map((ab) => (
+                                                ? item.antibiotics.map((ab, abIdx) => (
                                                     <span
-                                                        key={ab.name}
+                                                        key={`${ab.id ?? ab.name}-${abIdx}`}
                                                         className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted px-3 py-1 text-xs font-semibold text-foreground"
                                                     >
                                                         {ab.name}
@@ -696,6 +841,20 @@ export function DiagnoseResultView({
                             className="bg-background text-foreground border-input"
                         />
 
+                        {selectedProtocolMedicineIds.length > 0 && (
+                            <div className="rounded-lg border border-sky-500/30 bg-sky-500/10 p-3 text-xs font-medium text-sky-800 dark:text-sky-300">
+                                {t('result.custom.protocolSelectedHint')}
+                            </div>
+                        )}
+
+                        {allergicIds.size > 0 && (
+                            <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-3 text-xs font-medium text-rose-700 dark:text-rose-400">
+                                {t('result.custom.allergyExcluded', {
+                                    count: allergicIds.size,
+                                })}
+                            </div>
+                        )}
+
                         <div className="max-h-80 space-y-1.5 overflow-y-auto pr-1">
                             {filteredCustomAntibiotics.map((ab) => {
                                 const checked = customMedicineIds.has(ab.id);
@@ -713,6 +872,8 @@ export function DiagnoseResultView({
                                             <Checkbox
                                                 checked={checked}
                                                 onCheckedChange={() => {
+                                                    setSelectedProtocolKey(null);
+                                                    setSelectedProtocolMedicineIds([]);
                                                     setCustomMedicineIds((prev) => {
                                                         const next = new Set(prev);
                                                         if (next.has(ab.id)) next.delete(ab.id);
@@ -724,7 +885,16 @@ export function DiagnoseResultView({
                                             />
                                             <div className="min-w-0">
                                                 <div className="truncate text-sm font-semibold text-foreground">
-                                                    {ab.name}
+                                                    <a
+                                                        href={getAntibioticHref(ab.name)}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        onClick={(e) => e.stopPropagation()}
+                                                        className="inline-flex items-center gap-1 hover:text-primary hover:underline"
+                                                    >
+                                                        {ab.name}
+                                                        <ExternalLink className="h-3 w-3" />
+                                                    </a>
                                                 </div>
                                                 <div className="truncate text-xs text-muted-foreground">
                                                     {ab.antibioticGroupName}
@@ -758,7 +928,15 @@ export function DiagnoseResultView({
                                         variant="secondary"
                                         className="gap-1.5 pr-1.5"
                                     >
-                                        {ab.name}
+                                        <a
+                                            href={getAntibioticHref(ab.name)}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex items-center gap-1 hover:text-primary hover:underline"
+                                        >
+                                            {ab.name}
+                                            <ExternalLink className="h-3 w-3" />
+                                        </a>
                                         <button
                                             type="button"
                                             onClick={() =>
@@ -777,7 +955,7 @@ export function DiagnoseResultView({
                             </div>
                         </div>
 
-                        {hasReserveSelected && (
+                        {hasReserveCustom && (
                             <div className="flex items-start gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-xs font-medium text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300">
                                 <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
                                 <span>
@@ -879,6 +1057,50 @@ export function DiagnoseResultView({
                             }}
                         >
                             {t('result.groupWarningModal.confirmButton')}
+                        </Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
+
+            <Dialog
+                open={showProtocolReserveModal}
+                onOpenChange={setShowProtocolReserveModal}
+            >
+                <DialogContent className="max-w-md border-border bg-background text-foreground shadow-lg">
+                    <DialogHeader>
+                        <DialogTitle className="flex items-center gap-2 text-amber-600 dark:text-amber-400">
+                            <AlertTriangle className="h-5 w-5" />
+                            {t('result.protocols.reserveModalTitle')}
+                        </DialogTitle>
+                        <DialogDescription className="pt-1 text-muted-foreground">
+                            {t.rich('result.protocols.reserveModalDescription', {
+                                bold: (chunks) => (
+                                    <strong className="text-foreground">{chunks}</strong>
+                                ),
+                            })}
+                        </DialogDescription>
+                    </DialogHeader>
+                    <DialogFooter className="gap-2 sm:gap-0">
+                        <Button
+                            type="button"
+                            variant="outline"
+                            onClick={() => setShowProtocolReserveModal(false)}
+                            className="border-border text-foreground hover:bg-accent"
+                        >
+                            {t('result.protocols.reserveModalCancel')}
+                        </Button>
+                        <Button
+                            type="button"
+                            className="bg-amber-600 hover:bg-amber-700 text-white"
+                            onClick={async () => {
+                                setShowProtocolReserveModal(false);
+                                await executeConfirmTreatment(
+                                    selectedProtocolMedicineIds,
+                                    null,
+                                );
+                            }}
+                        >
+                            {t('result.protocols.reserveModalConfirm')}
                         </Button>
                     </DialogFooter>
                 </DialogContent>

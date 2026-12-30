@@ -140,9 +140,12 @@ export interface DiagnosisEvidence {
 
 export interface MetricSeverityDiagnosis {
     code: string;
+    kind?: string;
     severity: string;
     treatmentSite: string;
     score?: number | null;
+    majorMatched?: number | null;
+    minorMatched?: number | null;
     evidences: DiagnosisEvidence[];
 }
 

@@ -1304,6 +1304,7 @@
                 "metrics": {
                     "title": "Thang điểm đánh giá mức độ nặng",
                     "scoreBadge": "{score} điểm",
+                    "majorMinorBadge": "Chính: {major} • Phụ: {minor}",
                     "conclusionLabel": "Kết luận:"
                 },
                 "closeDialog": {
@@ -1885,7 +1886,8 @@
                     "otherInfectionsLabel": "Nhiễm khuẩn đi kèm",
                     "noOtherInfections": "Không có",
                     "scoringMetricsTitle": "Chi tiết thang điểm đánh giá",
-                    "totalScore": "Tổng điểm: {score}"
+                    "totalScore": "Tổng điểm: {score}",
+                    "majorMinorSummary": "Tiêu chí chính: {major} • Tiêu chí phụ: {minor}"
                 },
                 "missingVariables": {
                     "title": "Biến lâm sàng/cận lâm sàng chưa nhập"
@@ -1908,7 +1910,15 @@
                     "selectedSummary": "Đã chọn tổ hợp gồm {count} kháng sinh.",
                     "selectPrompt": "Chọn một lựa chọn phác đồ ở trên để xác nhận.",
                     "saving": "Đang lưu phác đồ...",
-                    "confirmButton": "Xác nhận phác đồ đã chọn"
+                    "confirmButton": "Xác nhận phác đồ đã chọn",
+                    "searchPlaceholder": "Tìm kháng sinh trong phác đồ...",
+                    "searchEmpty": "Không tìm thấy phác đồ nào chứa kháng sinh phù hợp.",
+                    "customSelectedHint": "Bạn đang có thuốc tự chọn. Chọn phác đồ này sẽ bỏ các thuốc tự chọn hiện tại.",
+                    "reserveWarning": "Lưu ý: Phác đồ đã chọn có kháng sinh nhóm <bold>Reserve</bold> (kháng sinh dự trữ ưu tiên quản lý nghiêm ngặt).",
+                    "reserveModalTitle": "Cảnh báo kháng sinh nhóm Reserve",
+                    "reserveModalDescription": "Phác đồ bạn chọn có chứa kháng sinh thuộc nhóm <bold>Reserve</bold>. Bạn có chắc chắn muốn tiếp tục xác nhận không?",
+                    "reserveModalCancel": "Hủy & chọn lại",
+                    "reserveModalConfirm": "Vẫn tiếp tục xác nhận"
                 },
                 "cdss": {
                     "title": "Chi tiết lập luận hệ thống (CDSS)",
@@ -1931,7 +1941,9 @@
                     "reasonPlaceholder": "VD: Nghi ngờ vi khuẩn đa kháng, tiền sử thất bại điều trị trước đó...",
                     "helperText": "Cần chọn ít nhất 1 kháng sinh và nhập đầy đủ lý do.",
                     "saving": "Đang kiểm tra & lưu...",
-                    "confirmButton": "Xác nhận điều trị tự chọn"
+                    "confirmButton": "Xác nhận điều trị tự chọn",
+                    "protocolSelectedHint": "Bạn đang chọn phác đồ khuyến cáo. Chọn thuốc tự do sẽ bỏ phác đồ đang chọn.",
+                    "allergyExcluded": "Đã ẩn {count} kháng sinh bị dị ứng."
                 },
                 "errors": {
                     "confirmFailed": "Xác nhận phác đồ thất bại.",

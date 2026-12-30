@@ -24,7 +24,11 @@ export function PlanSeverityMetricsCard({ metrics }: PlanSeverityMetricsCardProp
 			</h4>
 
 			<div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-				{metrics.map((metric) => {
+				{metrics.map((metric, metricIdx) => {
+					const isMajorMinor =
+						metric.kind === "MajorMinor" ||
+						(metric.score == null &&
+							(metric.majorMatched != null || metric.minorMatched != null));
 					const totalScore =
 						metric.score ??
 						metric.evidences.reduce((acc, ev) => acc + (ev.score || 0), 0);
@@ -38,13 +42,18 @@ export function PlanSeverityMetricsCard({ metrics }: PlanSeverityMetricsCardProp
 
 					return (
 						<div
-							key={metric.code}
+							key={`${metric.code}-${metricIdx}`}
 							className="p-3 rounded-lg border border-border bg-muted/30 dark:bg-muted/20 space-y-2"
 						>
 							<div className="flex items-center justify-between">
 								<span className="font-bold text-foreground">{metric.code}</span>
 								<span className="text-xs font-semibold px-2 py-0.5 rounded bg-primary/10 text-primary">
-									{t("metrics.scoreBadge", { score: totalScore })}
+									{isMajorMinor
+										? t("metrics.majorMinorBadge", {
+												major: metric.majorMatched ?? 0,
+												minor: metric.minorMatched ?? 0,
+											})
+										: t("metrics.scoreBadge", { score: totalScore })}
 								</span>
 							</div>
 							<div className="text-xs text-muted-foreground">

@@ -17,9 +17,12 @@ export function mapDiagnosisSnapshotToParsed(
 		treatmentSite: dto.treatmentSite,
 		metricsSeverityDiagnosis: dto.metricsSeverityDiagnosis.map((metric) => ({
 			code: metric.code,
+			kind: metric.kind,
 			severity: metric.severity,
 			treatmentSite: metric.treatmentSite,
 			score: metric.score ?? null,
+			majorMatched: metric.majorMatched ?? null,
+			minorMatched: metric.minorMatched ?? null,
 			evidences: metric.evidences,
 		})),
 		worthSuspected: dto.worthSuspected,

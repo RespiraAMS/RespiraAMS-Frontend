@@ -1304,6 +1304,7 @@
                 "metrics": {
                     "title": "Severity Assessment Scales",
                     "scoreBadge": "{score} pts",
+                    "majorMinorBadge": "Major: {major} • Minor: {minor}",
                     "conclusionLabel": "Conclusion:"
                 },
                 "closeDialog": {
@@ -1885,7 +1886,8 @@
                     "otherInfectionsLabel": "Concomitant Infections",
                     "noOtherInfections": "None",
                     "scoringMetricsTitle": "Severity Scoring Breakdown",
-                    "totalScore": "Total score: {score}"
+                    "totalScore": "Total score: {score}",
+                    "majorMinorSummary": "Major criteria: {major} • Minor criteria: {minor}"
                 },
                 "missingVariables": {
                     "title": "Unentered Clinical / Paraclinical Variables"
@@ -1908,7 +1910,15 @@
                     "selectedSummary": "Selected combination of {count} antibiotic(s).",
                     "selectPrompt": "Select a regimen option above to confirm.",
                     "saving": "Saving regimen...",
-                    "confirmButton": "Confirm Selected Regimen"
+                    "confirmButton": "Confirm Selected Regimen",
+                    "searchPlaceholder": "Search antibiotic in regimens...",
+                    "searchEmpty": "No regimen contains a matching antibiotic.",
+                    "customSelectedHint": "You have custom medicines selected. Choosing this regimen will clear your custom selection.",
+                    "reserveWarning": "Note: The selected regimen contains a <bold>Reserve</bold> antibiotic (reserve group under strict stewardship).",
+                    "reserveModalTitle": "Reserve antibiotic warning",
+                    "reserveModalDescription": "The selected regimen contains a <bold>Reserve</bold> antibiotic. Are you sure you want to continue?",
+                    "reserveModalCancel": "Cancel & reselect",
+                    "reserveModalConfirm": "Continue anyway"
                 },
                 "cdss": {
                     "title": "Clinical Decision Support (CDSS) Reasoning",
@@ -1931,7 +1941,9 @@
                     "reasonPlaceholder": "e.g., Suspected multidrug-resistant pathogen, history of prior treatment failure...",
                     "helperText": "Select at least 1 antibiotic and provide a complete clinical rationale.",
                     "saving": "Validating & saving...",
-                    "confirmButton": "Confirm Custom Treatment"
+                    "confirmButton": "Confirm Custom Treatment",
+                    "protocolSelectedHint": "You are using a recommended regimen. Selecting a custom medicine will clear the selected regimen.",
+                    "allergyExcluded": "Hidden {count} antibiotic(s) from the patient's allergy list."
                 },
                 "errors": {
                     "confirmFailed": "Failed to confirm treatment regimen.",
