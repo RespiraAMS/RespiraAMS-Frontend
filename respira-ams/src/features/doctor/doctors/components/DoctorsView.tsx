@@ -263,7 +263,7 @@ export function DoctorsView() {
 					</DialogHeader>
 					{reportDoctor && (
 						<CreateAnalysisReportForm
-							doctorId={reportDoctor.id}
+							doctorId={reportDoctor.accountId}
 							doctorName={formatName(reportDoctor)}
 							onSubmit={handleCreateReportSubmit}
 							onCancel={() => setReportDoctor(null)}

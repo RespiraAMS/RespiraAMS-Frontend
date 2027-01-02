@@ -14,27 +14,51 @@ import { Checkbox } from "@/components/ui/checkbox";
 
 import { type PathogenItem, type CreatePathogenRequest, type UpdatePathogenRequest } from "../types";
 
+interface PathogenLookupItem {
+	id: string;
+	name: string;
+}
+
 interface PathogenFormProps {
 	initialData?: PathogenItem | null;
+	existingPathogens?: PathogenLookupItem[];
 	onSubmit: (data: CreatePathogenRequest | UpdatePathogenRequest) => void;
 	onCancel: () => void;
 	isPending?: boolean;
 }
 
-export function PathogenForm({ initialData, onSubmit, onCancel, isPending }: PathogenFormProps) {
+export function PathogenForm({
+	initialData,
+	existingPathogens = [],
+	onSubmit,
+	onCancel,
+	isPending,
+}: PathogenFormProps) {
 	const t = useTranslations("manager.pathogens");
 	const tVal = useTranslations("manager.pathogens.validation");
 	const tCommon = useTranslations("common");
 
 	const isEdit = !!initialData;
+	const editingId = initialData?.id;
 
 	const pathogenSchema = useMemo(() => {
 		return z.object({
-			name: z.string().trim().min(1, tVal("nameRequired")),
+			name: z
+				.string()
+				.trim()
+				.min(1, tVal("nameRequired"))
+				.refine((value) => {
+					const normalized = value.trim().toLowerCase();
+					return !existingPathogens.some(
+						(p) =>
+							p.id !== editingId &&
+							p.name.trim().toLowerCase() === normalized
+					);
+				}, tVal("nameDuplicate")),
 			description: z.string().trim().min(1, tVal("descriptionRequired")),
 			isAtypical: z.boolean(),
 		});
-	}, [tVal]);
+	}, [tVal, existingPathogens, editingId]);
 
 	type FormValues = z.infer<typeof pathogenSchema>;
 

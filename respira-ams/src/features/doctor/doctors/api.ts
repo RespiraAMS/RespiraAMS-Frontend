@@ -40,3 +40,11 @@ export async function getDoctorDetail(doctorId: string): Promise<DoctorDetail> {
     if (!result) throw new Error("Failed to fetch doctor detail");
     return result;
 }
+
+export async function getDoctorByAccountId(accountId: string): Promise<DoctorDetail> {
+    const result = await apiFetch<DoctorDetail>(
+        `${API_BASE_SERVER}${API_BASE}/doctors/accounts/${accountId}`
+    );
+    if (!result) throw new Error("Failed to fetch doctor profile");
+    return result;
+}

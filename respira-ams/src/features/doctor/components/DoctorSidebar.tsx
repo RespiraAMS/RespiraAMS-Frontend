@@ -16,7 +16,6 @@ import {
 } from '@/components/ui/sheet';
 import {
     Users,
-    Stethoscope,
     UserCog,
     BarChart3,
     BookOpen,
@@ -55,12 +54,6 @@ export const NAV_CONFIGS: NavItemConfig[] = [
         key: 'patients',
         icon: Users,
         href: '/doctor/patients',
-        roles: ['Doctor', 'HeadDepartmentDoctor'],
-    },
-    {
-        key: 'diagnose',
-        icon: Stethoscope,
-        href: '/doctor/diagnose',
         roles: ['Doctor', 'HeadDepartmentDoctor'],
     },
     {

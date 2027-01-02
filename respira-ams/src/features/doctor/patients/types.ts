@@ -1,3 +1,5 @@
+import { MicrobialTestResultDto } from "../diagnose/types";
+
 export type Gender = "Male" | "Female";
 
 export type TreatmentOutcome = "InTreatment" | "Recovered" | "Death" | "OutOfScope";
@@ -14,6 +16,8 @@ export interface PatientItem {
     gender: Gender;
     medicalRecordCode: string;
     treatmentOutcome: TreatmentOutcome;
+    admission: string;
+    inTreatmentDateCount: number;
 }
 
 export interface PaginatedPatients {
@@ -52,6 +56,7 @@ export interface PatientTreatmentPlanItem {
     id: string;
     adherenceState: AdherenceState;
     treatmentPlanStatus: TreatmentPlanStatus;
+    createdAt: string;
     updatedAt: string;
 }
 
@@ -137,8 +142,12 @@ export interface DiagnosisEvidence {
 
 export interface MetricSeverityDiagnosis {
     code: string;
+    kind?: string;
     severity: string;
     treatmentSite: string;
+    score?: number | null;
+    majorMatched?: number | null;
+    minorMatched?: number | null;
     evidences: DiagnosisEvidence[];
 }
 
@@ -171,7 +180,7 @@ export interface ParsedDiagnosis {
     missingVariables: DiagnosisMissingVariable[];
     isPatientPregnantOrInLactationPhase: boolean;
     otherInfections: string[];
-    microbialTestResults: unknown[];
+    microbialTestResults: MicrobialTestResultDto[];
     allergy: {
         type: string;
         allergicAntibiotics: PlanMedicineItem[];
@@ -186,7 +195,7 @@ export interface TreatmentPlanDetail {
         name: string;
     };
     doctorId: string;
-    diagnosis: string;
+    diagnosisId: string;
     medicines: PlanMedicineItem[];
     reasonForMedicineChoice: string | null;
     adherenceState: AdherenceState;

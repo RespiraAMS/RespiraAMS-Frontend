@@ -48,7 +48,7 @@ export function DoctorBadge({ doctorId, variant = "badge" }: DoctorBadgeProps) {
 
 	const fullName = doctor
 		? `${getPrefix(doctor.academicTitle)} ${doctor.lastName} ${doctor.firstName}`.trim()
-		: t("fallbackName", { id: doctorId.slice(0, 8) });
+		: t("fallbackName");
 
 	if (variant === "inline") {
 		return (

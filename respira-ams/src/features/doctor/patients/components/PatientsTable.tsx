@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Edit, Eye, ListFilter, Loader2, LogOut, Trash, ChevronDown, Check } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -41,6 +41,29 @@ import {
 } from "../types";
 
 const PAGE_SIZE = 10;
+
+function formatAdmissionLocalized(
+	isoString: string | null | undefined,
+	emptyText: string,
+	locale: string
+): string {
+	if (!isoString) return emptyText;
+	const d = new Date(isoString);
+	if (Number.isNaN(d.getTime())) return isoString;
+	const dateLocale = locale === "en" ? "en-GB" : "vi-VN";
+	const time = d.toLocaleTimeString(dateLocale, {
+		hour: "2-digit",
+		minute: "2-digit",
+		timeZone: "Asia/Ho_Chi_Minh",
+	});
+	const date = d.toLocaleDateString(dateLocale, {
+		day: "2-digit",
+		month: "2-digit",
+		year: "numeric",
+		timeZone: "Asia/Ho_Chi_Minh",
+	});
+	return `${time} - ${date}`;
+}
 
 interface PatientsTableProps {
 	readOnly?: boolean;
@@ -263,6 +286,7 @@ export function PatientsTable({
 	const tTable = useTranslations("doctor.patients.table");
 	const tGender = useTranslations("doctor.patients.gender");
 	const tCommon = useTranslations("common");
+	const locale = useLocale();
 
 	const [page, setPage] = useState(1);
 	const [selectedGender, setSelectedGender] = useState<Gender | "">("");
@@ -430,6 +454,27 @@ export function PatientsTable({
 								<span className="text-foreground">{tGender(item.gender)}</span>
 							</div>
 
+							<div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+								<span>
+									{tTable("colAdmissionTime")}:{" "}
+									<span className="font-medium text-foreground">
+										{formatAdmissionLocalized(
+											item.admission,
+											"—",
+											locale
+										)}
+									</span>
+								</span>
+								<span>
+									{tTable("colTreatmentDuration")}:{" "}
+									<span className="font-medium text-foreground">
+										{tTable("treatmentDays", {
+											count: item.inTreatmentDateCount ?? 0,
+										})}
+									</span>
+								</span>
+							</div>
+
 							<div className="border-t border-border pt-2">
 								{renderActionButtons(item)}
 							</div>
@@ -454,6 +499,12 @@ export function PatientsTable({
 							<TableHead className="whitespace-nowrap text-center font-semibold text-muted-foreground">
 								{tTable("colGender")}
 							</TableHead>
+							<TableHead className="whitespace-nowrap font-semibold text-muted-foreground">
+								{tTable("colAdmissionTime")}
+							</TableHead>
+							<TableHead className="whitespace-nowrap text-center font-semibold text-muted-foreground">
+								{tTable("colTreatmentDuration")}
+							</TableHead>
 							<TableHead className="whitespace-nowrap text-center font-semibold text-muted-foreground">
 								{tTable("colStatus")}
 							</TableHead>
@@ -469,7 +520,7 @@ export function PatientsTable({
 						{isLoading ? (
 							<TableRow className="border-border">
 								<TableCell
-									colSpan={6}
+									colSpan={8}
 									className="h-32 text-center text-muted-foreground"
 								>
 									<Loader2 className="mx-auto h-6 w-6 animate-spin text-primary" />
@@ -478,7 +529,7 @@ export function PatientsTable({
 						) : items.length === 0 ? (
 							<TableRow className="border-border">
 								<TableCell
-									colSpan={6}
+									colSpan={8}
 									className="py-10 text-center text-muted-foreground"
 								>
 									{tTable("empty")}
@@ -505,6 +556,18 @@ export function PatientsTable({
 									</TableCell>
 									<TableCell className="whitespace-nowrap text-center text-sm text-foreground">
 										{tGender(item.gender)}
+									</TableCell>
+									<TableCell className="whitespace-nowrap text-sm text-muted-foreground">
+										{formatAdmissionLocalized(
+											item.admission,
+											"—",
+											locale
+										)}
+									</TableCell>
+									<TableCell className="whitespace-nowrap text-center text-sm font-medium text-foreground">
+										{tTable("treatmentDays", {
+											count: item.inTreatmentDateCount ?? 0,
+										})}
 									</TableCell>
 									<TableCell className="whitespace-nowrap text-center">
 										{renderOutcomeBadge(item.treatmentOutcome)}

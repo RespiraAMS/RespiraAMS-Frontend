@@ -144,8 +144,12 @@ export interface EvidenceDto {
 
 export interface MetricSeverityDiagnosisDto {
 	code: string;
+	kind?: string;
 	severity: SeverityLevel;
 	treatmentSite: TreatmentSite;
+	score?: number | null;
+	majorMatched?: number | null;
+	minorMatched?: number | null;
 	evidences: EvidenceDto[];
 }
 
@@ -168,9 +172,9 @@ export interface TreatmentProtocolDto {
 
 export interface MicrobialTestResultDto {
 	sampleType?: number | string;
-	micCategory: MicCategory;
+	category: MicCategory;
 	pathogen: DiagnosePathogenDto;
-	susceptibleAntibiotics?: ProtocolMedicineDto[];
+	antibiotics?: ProtocolMedicineDto[];
 }
 
 export interface DiagnosisResultDto {
@@ -194,13 +198,124 @@ export interface DiagnosisResultDto {
 	protocols: TreatmentProtocolDto[];
 }
 
+/**
+ * Snapshot value serialized by the clinical service for diagnosis entities.
+ * Only the field matching `valueType` is populated.
+ */
+export interface ClinicalValueSnapshot {
+	valueType: VariableValueType | string;
+	numericValue?: number | null;
+	booleanValue?: boolean | null;
+	categoricalValue?: string | null;
+}
+
+export interface ClinicalVariableRef {
+	id: string;
+	code: string;
+	name?: string;
+	valueType?: VariableValueType | string;
+}
+
+export interface ClinicalObservationSnapshot {
+	variable: ClinicalVariableRef;
+	value: ClinicalValueSnapshot;
+}
+
+export interface AllergySnapshot {
+	type: AllergyType | string;
+	allergicAntibiotics?: ProtocolMedicineDto[];
+	otherAllergy?: string | null;
+}
+
+export interface MicrobialSampleSnapshot {
+	sampleType?: number | string;
+	micCategory?: MicCategory | string;
+	pathogen: DiagnosePathogenDto;
+}
+
+export interface ClinicalPictureSnapshot {
+	observations?: ClinicalObservationSnapshot[];
+	allergy?: AllergySnapshot | null;
+	specialMedicalHistory?: string[];
+	otherInfections?: string[];
+	microbialSamples?: MicrobialSampleSnapshot[];
+}
+
+export interface ObservationReferenceSnapshot {
+	variable: ClinicalVariableRef;
+	value?: ClinicalValueSnapshot | null;
+}
+
+export interface EvidenceSnapshot {
+	source: string;
+	formula: string;
+	relatedObservations?: ObservationReferenceSnapshot[];
+	missingVariables?: ClinicalVariableRef[];
+	evaluatedValue?: ClinicalValueSnapshot | boolean | number | string | null;
+	score?: number | null;
+	isMajor?: boolean | null;
+}
+
+export interface MetricSeverityDiagnosisSnapshot {
+	code: string;
+	kind?: string;
+	severity: SeverityLevel;
+	treatmentSite: TreatmentSite;
+	score?: number | null;
+	majorMatched?: number | null;
+	minorMatched?: number | null;
+	evidences?: EvidenceSnapshot[];
+}
+
+export interface MicrobialTestResultSnapshot {
+	sampleType?: number | string;
+	category: MicCategory | string;
+	pathogen: DiagnosePathogenDto;
+	antibiotics?: ProtocolMedicineDto[];
+}
+
+export interface TreatmentProtocolSnapshot {
+	id: string;
+	severity: SeverityLevel;
+	treatmentSite: TreatmentSite;
+	pathogens?: DiagnosePathogenDto[];
+	criteria?: Array<{ id: string; name: string; formula: string }>;
+	medicines?: ProtocolMedicineDto[][];
+}
+
+export interface DiagnosisResultSnapshot {
+	severity: SeverityLevel;
+	treatmentSite: TreatmentSite;
+	metricsSeverityDiagnosis?: MetricSeverityDiagnosisSnapshot[];
+	heavySuspected?: DiagnosePathogenDto[];
+	worthSuspected?: DiagnosePathogenDto[];
+	evidences?: EvidenceSnapshot[];
+	missingVariables?: ClinicalVariableRef[];
+	isPatientPregnantOrInLactationPhase: boolean;
+	egfr?: number | null;
+	microbialTestResults?: MicrobialTestResultSnapshot[];
+	protocols?: TreatmentProtocolSnapshot[];
+}
+
+/**
+ * Diagnosis entity returned by `GET /api/v1/diagnose/{id}` and by the
+ * diagnose/confirm flow.
+ */
+export interface DiagnosisSnapshot {
+	id: string;
+	doctorId: string;
+	createdAt?: string;
+	clinicalPicture: ClinicalPictureSnapshot;
+	diagnosisResult: DiagnosisResultSnapshot;
+}
+
 export interface WarnCombinationResponse {
 	needWarning: boolean;
 }
 
 export interface ConfirmTreatmentRequest {
 	patientId: string;
-	diagnosis: DiagnosisResultDto;
+	diagnosisId: string;
 	medicines: string[];
 	reasonForMedicineChoice: string | null;
 }
@@ -223,7 +338,7 @@ export interface TreatmentPlanDetailResponse {
 		name: string;
 	};
 	doctorId: string;
-	diagnosis: string;
+	diagnosisId: string;
 	medicines: ProtocolMedicineDto[];
 	reasonForMedicineChoice?: string | null;
 	adherenceState: string;

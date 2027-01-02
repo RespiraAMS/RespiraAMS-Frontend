@@ -1,6 +1,6 @@
 
 import { apiFetch, API_BASE, API_BASE_SERVER } from "@/lib/api";
-import { PaginatedPathogens, CreatePathogenRequest, UpdatePathogenRequest } from "./types";
+import { PaginatedPathogens, PathogenListResponse, CreatePathogenRequest, UpdatePathogenRequest } from "./types";
 
 
 export async function getPathogens(
@@ -30,6 +30,16 @@ export async function getPathogens(
         throw new Error("Failed to fetch pathogens.");
     }
     return pathogens;
+}
+
+export async function getAllPathogens(): Promise<PathogenListResponse> {
+    const result = await apiFetch<PathogenListResponse>(
+        `${API_BASE_SERVER}${API_BASE}/pathogens/list`
+    );
+    if (result === null) {
+        throw new Error("Failed to fetch pathogens list.");
+    }
+    return result;
 }
 
 export async function createPathogen(data: CreatePathogenRequest): Promise<void> {

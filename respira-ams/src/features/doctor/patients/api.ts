@@ -1,4 +1,5 @@
 import { apiFetch, API_BASE, API_BASE_SERVER } from "@/lib/api";
+import type { DiagnosisSnapshot } from "../diagnose/types";
 import {
     type PaginatedPatients,
     type PatientDetail,
@@ -103,6 +104,14 @@ export async function deleteNextOfKin(nextOfKinId: string): Promise<void> {
 export async function getTreatmentPlanDetail(id: string): Promise<TreatmentPlanDetail> {
     const result = await apiFetch<TreatmentPlanDetail>(`${TREATMENT_PLAN_ENDPOINT}/${id}`);
     if (!result) throw new Error("Failed to fetch treatment plan detail");
+    return result;
+}
+
+export async function getDiagnosisById(diagnosisId: string): Promise<DiagnosisSnapshot> {
+    const result = await apiFetch<DiagnosisSnapshot>(
+        `${API_BASE_SERVER}${API_BASE}/diagnose/${diagnosisId}`
+    );
+    if (!result) throw new Error("Failed to fetch diagnosis detail");
     return result;
 }
 

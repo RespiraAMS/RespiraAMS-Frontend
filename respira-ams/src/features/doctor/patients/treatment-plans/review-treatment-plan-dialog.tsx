@@ -78,14 +78,7 @@ export function ReviewTreatmentPlanDialog({
 				<DialogHeader>
 					<DialogTitle className="text-foreground">{t("title")}</DialogTitle>
 					<DialogDescription className="text-muted-foreground">
-						{t.rich("description", {
-							planId: planId?.slice(0, 8) ?? "",
-							mono: (chunks) => (
-								<span className="font-mono font-semibold text-foreground">
-									{chunks}
-								</span>
-							),
-						})}
+						{t("description")}
 					</DialogDescription>
 				</DialogHeader>
 

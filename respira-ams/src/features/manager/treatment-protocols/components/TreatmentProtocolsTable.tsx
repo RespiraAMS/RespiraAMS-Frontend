@@ -57,6 +57,7 @@ function TreatmentGroupList({ groups }: { groups: AntibioticItem[][] }) {
 
 	const visibleGroups = groups.slice(0, visibleCount);
 	const remainingCount = groups.length - visibleCount;
+	const canCollapse = visibleCount > INITIAL_VISIBLE_TREATMENTS;
 
 	return (
 		<div className="flex flex-col gap-2">
@@ -77,18 +78,32 @@ function TreatmentGroupList({ groups }: { groups: AntibioticItem[][] }) {
 				</div>
 			))}
 
-			{remainingCount > 0 && (
-				<Button
-					variant="ghost"
-					size="sm"
-					onClick={() => setVisibleCount((prev) => prev + 5)}
-					className="h-7 self-start px-2 text-xs font-semibold text-primary hover:bg-primary/10"
-				>
-					{tTable("showMoreRegimens", {
-						count: Math.min(5, remainingCount),
-						remaining: remainingCount,
-					})}
-				</Button>
+			{(remainingCount > 0 || canCollapse) && (
+				<div className="flex flex-wrap items-center gap-1 self-start">
+					{remainingCount > 0 && (
+						<Button
+							variant="ghost"
+							size="sm"
+							onClick={() => setVisibleCount((prev) => prev + 5)}
+							className="h-7 px-2 text-xs font-semibold text-primary hover:bg-primary/10"
+						>
+							{tTable("showMoreRegimens", {
+								count: Math.min(5, remainingCount),
+								remaining: remainingCount,
+							})}
+						</Button>
+					)}
+					{canCollapse && (
+						<Button
+							variant="ghost"
+							size="sm"
+							onClick={() => setVisibleCount(INITIAL_VISIBLE_TREATMENTS)}
+							className="h-7 px-2 text-xs font-semibold text-muted-foreground hover:bg-muted hover:text-foreground"
+						>
+							{tTable("showLessRegimens")}
+						</Button>
+					)}
+				</div>
 			)}
 		</div>
 	);

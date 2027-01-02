@@ -196,8 +196,7 @@ export function UserDetailDialog({ user, isOpen, onClose }: UserDetailDialogProp
 					</div>
 
 					{/* Metadata */}
-					<div className="flex items-center justify-between pt-2 border-t border-border-subtle dark:border-border-default text-[11px] text-text-tertiary">
-						<span>ID: {user.id}</span>
+					<div className="flex items-center justify-end pt-2 border-t border-border-subtle dark:border-border-default text-[11px] text-text-tertiary">
 						<span>{t("createdAt", { date: formatDate(user.createdAt, locale) })}</span>
 					</div>
 				</div>

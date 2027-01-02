@@ -2,7 +2,7 @@ import { apiFetch, API_BASE, API_BASE_SERVER } from "@/lib/api";
 import type {
     ConfirmTreatmentRequest,
     DiagnoseFormResponse,
-    DiagnosisResultDto,
+    DiagnosisSnapshot,
     PatientDetailWithPlans,
     SubmitDiagnosisRequest,
     TreatmentPlanDetailResponse,
@@ -49,8 +49,8 @@ export async function getTreatmentPlanDetail(
 
 export async function submitDiagnosis(
     payload: SubmitDiagnosisRequest
-): Promise<DiagnosisResultDto> {
-    const result = await apiFetch<DiagnosisResultDto>(
+): Promise<DiagnosisSnapshot> {
+    const result = await apiFetch<DiagnosisSnapshot>(
         `${API_BASE_SERVER}${API_BASE}/diagnose`,
         {
             method: "POST",
@@ -58,6 +58,20 @@ export async function submitDiagnosis(
         }
     );
     if (!result) throw new Error("Failed to submit diagnosis");
+    return result;
+}
+
+export async function getDiagnosisById(
+    diagnosisId: string
+): Promise<DiagnosisSnapshot> {
+    const result = await apiFetch<DiagnosisSnapshot>(
+        `${API_BASE_SERVER}${API_BASE}/diagnose/${diagnosisId}`,
+        {
+            method: "GET",
+            cache: "no-store",
+        }
+    );
+    if (!result) throw new Error("Failed to fetch diagnosis detail");
     return result;
 }
 
@@ -86,6 +100,7 @@ export const diagnoseApi = {
     getFormMetadata,
     getPatientDetail,
     getTreatmentPlanDetail,
+    getDiagnosisById,
     submitDiagnosis,
     warnAntibioticCombination,
     confirmTreatment,

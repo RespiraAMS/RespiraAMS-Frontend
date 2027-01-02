@@ -333,6 +333,7 @@
             },
             "validation": {
                 "nameRequired": "Vui lòng nhập tên tác nhân!",
+                "nameDuplicate": "Tên tác nhân đã tồn tại.",
                 "descriptionRequired": "Vui lòng nhập mô tả!"
             },
             "table": {
@@ -843,7 +844,8 @@
                 "noFactors": "Không có yếu tố nào",
                 "riskFactorsHeading": "Yếu tố nguy cơ",
                 "criteriaHeading": "Tiêu chí",
-                "showMoreRegimens": "+ Xem thêm {count} lựa chọn (Còn {remaining})"
+                "showMoreRegimens": "+ Xem thêm {count} lựa chọn (Còn {remaining})",
+                "showLessRegimens": "Thu gọn"
             },
             "form": {
                 "severityLabel": "Mức độ nghiêm trọng",
@@ -1026,7 +1028,8 @@
                     "searchPlaceholder": "Tìm theo họ tên hoặc số CCCD...",
                     "loading": "Đang tải danh bạ bác sĩ...",
                     "emptySearch": "Không tìm thấy bác sĩ phù hợp với từ khóa \"{query}\".",
-                    "emptyDefault": "Nhập họ tên hoặc số CCCD để tra cứu đồng nghiệp."
+                    "emptyDefault": "Nhập họ tên hoặc số CCCD để tra cứu đồng nghiệp.",
+                    "searchMinChars": "Nhập ít nhất 2 ký tự để tìm kiếm đồng nghiệp."
                 }
             },
             "statsCards": {
@@ -1087,6 +1090,7 @@
                 },
                 "academic": {
                     "positionLabel": "Chức vụ bệnh viện",
+                    "positionLockedHint": "Chức vụ được quản trị viên quản lý, không thể thay đổi tại đây.",
                     "academicTitleLabel": "Học hàm khoa học",
                     "degreesLabel": "Học vị & Văn bằng y khoa đã cấp",
                     "degreesHint": "Bác sĩ có thể chọn nhiều văn bằng hoặc học vị y khoa phù hợp."
@@ -1171,6 +1175,9 @@
                 "colFullName": "Họ và tên",
                 "colDobAge": "Ngày sinh / Tuổi",
                 "colGender": "Giới tính",
+                "colAdmissionTime": "Thời gian nhập viện",
+                "colTreatmentDuration": "Thời gian điều trị",
+                "treatmentDays": "{count} ngày",
                 "colStatus": "Trạng thái",
                 "ageYears": "({age} tuổi)",
                 "empty": "Không tìm thấy dữ liệu bệnh nhân.",
@@ -1199,7 +1206,7 @@
             "form": {
                 "lastNameLabel": "Họ",
                 "lastNamePlaceholder": "Ví dụ: Nguyễn",
-                "firstNameLabel": "Tên đệm & Tên",
+                "firstNameLabel": "Tên",
                 "firstNamePlaceholder": "Ví dụ: Văn An",
                 "medicalRecordCodeLabel": "Mã bệnh án",
                 "medicalRecordCodePlaceholder": "Ví dụ: BA-12345-122",
@@ -1225,6 +1232,8 @@
                 "phoneInvalid": "Số điện thoại Việt Nam không hợp lệ (vd: 0912345678)",
                 "dobRequired": "Bắt buộc chọn ngày sinh",
                 "dobInvalid": "Ngày sinh sai định dạng",
+                "dobFuture": "Ngày sinh không được ở tương lai.",
+                "dobMinAge": "Bệnh nhân phải từ đủ 16 tuổi trở lên.",
                 "heightNumber": "Chiều cao phải là số",
                 "heightMin": "Chiều cao phải lớn hơn 0",
                 "heightMax": "Chiều cao không hợp lệ",
@@ -1275,7 +1284,8 @@
                 "treatmentSite": {
                     "Outpatient": "Ngoại trú",
                     "Inpatient": "Nội trú",
-                    "ICU": "Hồi sức tích cực (ICU)"
+                    "ICU": "Hồi sức tích cực (ICU)",
+                    "IntensiveCareUnit": "Hồi sức tích cực (ICU)"
                 },
                 "classification": {
                     "title": "Phân loại",
@@ -1287,6 +1297,7 @@
                 "medicines": {
                     "title": "Kháng sinh đã chỉ định",
                     "empty": "Không có kháng sinh được chỉ định.",
+                    "allergyLabel": "Dị ứng kháng sinh",
                     "choiceReasonLabel": "Lý do lựa chọn thuốc:",
                     "closeReasonLabel": "Lý do đóng phác đồ:"
                 },
@@ -1298,16 +1309,33 @@
                 "protocols": {
                     "title": "Phác đồ hệ thống khuyến cáo ({count})",
                     "groupHeader": "Nhóm phác đồ #{index} - {severity} ({site})",
-                    "criteriaLabel": "Tiêu chí: {criteria}"
+                    "criteriaLabel": "Tiêu chí: {criteria}",
+                    "expand": "Xem chi tiết",
+                    "collapse": "Thu gọn",
+                    "searchPlaceholder": "Tìm theo tên kháng sinh hoặc tiêu chí...",
+                    "filterAwareLabel": "Phân loại AWaRe",
+                    "filterAll": "Tất cả",
+                    "resultCount": "Hiển thị {count}/{total} phác đồ",
+                    "clearFilter": "Xoá bộ lọc",
+                    "emptyFilter": "Không có phác đồ nào phù hợp với bộ lọc hiện tại."
+                },
+                "aware": {
+                    "Access": "Access",
+                    "AccessWatch": "Access-Watch",
+                    "Watch": "Watch",
+                    "Reserve": "Reserve",
+                    "Others": "Others",
+                    "Unclassified": "Unclassified"
                 },
                 "metrics": {
                     "title": "Thang điểm đánh giá mức độ nặng",
                     "scoreBadge": "{score} điểm",
+                    "majorMinorBadge": "Chính: {major} • Phụ: {minor}",
                     "conclusionLabel": "Kết luận:"
                 },
                 "closeDialog": {
                     "title": "Đóng kế hoạch điều trị",
-                    "description": "Kế hoạch <mono>#{planId}</mono> sẽ chuyển sang trạng thái đã đóng và không thể hoàn tác.",
+                    "description": "Kế hoạch điều trị sẽ chuyển sang trạng thái đã đóng và không thể hoàn tác.",
                     "reasonLabel": "Lý do đóng phác đồ",
                     "reasonPlaceholder": "Nhập lý do kết thúc / thay đổi phác đồ điều trị...",
                     "reasonRequired": "Vui lòng nhập lý do đóng kế hoạch điều trị.",
@@ -1315,7 +1343,7 @@
                 },
                 "reviewDialog": {
                     "title": "Đánh giá tuân thủ phác đồ",
-                    "description": "Phân loại mức độ hợp lệ cho điều trị <mono>#{planId}</mono>.",
+                    "description": "Phân loại mức độ hợp lệ cho kế hoạch điều trị.",
                     "confirmButton": "Lưu đánh giá",
                     "options": {
                         "NotAdhereValid": {
@@ -1328,9 +1356,22 @@
                         }
                     }
                 },
-                "detailDialog": {
+                "detailPage": {
                     "title": "Chi tiết Kế hoạch điều trị",
-                    "loadError": "Không thể tải dữ liệu chi tiết kế hoạch điều trị."
+                    "backToPatient": "Quay lại chi tiết bệnh nhân",
+                    "notFound": "Không tìm thấy kế hoạch điều trị.",
+                    "notFoundDescription": "Kế hoạch điều trị có thể đã bị xóa hoặc đường dẫn không hợp lệ.",
+                    "loadError": "Không thể tải dữ liệu chi tiết kế hoạch điều trị.",
+                    "patientLabel": "Bệnh nhân",
+                    "doctorLabel": "Bác sĩ thực hiện",
+                    "doctorLoading": "Đang tải...",
+                    "doctorFallback": "Bác sĩ",
+                    "statusLabel": "Trạng thái",
+                    "statusInProgress": "Đang tiến hành",
+                    "statusClosed": "Đã đóng",
+                    "adherenceLabel": "Tuân thủ",
+                    "diagnosisLoading": "Đang tải chẩn đoán...",
+                    "diagnosisError": "Không thể tải dữ liệu chẩn đoán."
                 }
             },
             "detail": {
@@ -1357,8 +1398,10 @@
                     "healthInsuranceCard": "Thẻ BHYT:",
                     "healthInsuranceCardShort": "Số BHYT",
                     "copyHealthInsuranceCard": "Sao chép số thẻ BHYT",
-                    "admission": "Nhập viện:",
-                    "discharge": "Xuất viện:"
+                    "admission": "Thời gian nhập viện:",
+                    "discharge": "Xuất viện:",
+                    "treatmentDuration": "Thời gian điều trị:",
+                    "treatmentDays": "{count} ngày"
                 },
                 "biometrics": {
                     "title": "Chỉ số sinh trắc",
@@ -1401,6 +1444,7 @@
                     "statusInProgress": "Đang tiến hành",
                     "statusClosed": "Đã đóng",
                     "reviewAdherenceTitle": "Đánh giá tuân thủ phác đồ",
+                    "createdAt": "Tạo lúc: <strong>{time}</strong>",
                     "updatedAt": "Cập nhật lúc: <strong>{time}</strong>",
                     "closePlanButton": "Đóng phác đồ",
                     "viewDetailButton": "Xem chi tiết phác đồ →"
@@ -1535,7 +1579,7 @@
                 "generalReport": "Báo cáo tổng quát",
                 "general": "Tổng quát",
                 "loading": "Đang tải thông tin BS...",
-                "fallbackName": "BS ({id}...)",
+                "fallbackName": "Bác sĩ",
                 "prefixes": {
                     "Professor": "GS.",
                     "AssociateProfessor": "PGS.",
@@ -1743,7 +1787,7 @@
                 "sectionTitle": "Hồ sơ bệnh nhân điều trị",
                 "previousDiagnosisRef": "Đã tham chiếu chỉ số từ lần điều trị gần nhất",
                 "loading": "Đang tải thông tin bệnh nhân...",
-                "fallbackId": "Mã bệnh nhân: {id}",
+                "fallbackName": "Bệnh nhân",
                 "age": "{age} tuổi",
                 "gender": {
                     "male": "Nam",
@@ -1873,7 +1917,8 @@
                     "otherInfectionsLabel": "Nhiễm khuẩn đi kèm",
                     "noOtherInfections": "Không có",
                     "scoringMetricsTitle": "Chi tiết thang điểm đánh giá",
-                    "totalScore": "Tổng điểm: {score}"
+                    "totalScore": "Tổng điểm: {score}",
+                    "majorMinorSummary": "Tiêu chí chính: {major} • Tiêu chí phụ: {minor}"
                 },
                 "missingVariables": {
                     "title": "Biến lâm sàng/cận lâm sàng chưa nhập"
@@ -1896,7 +1941,15 @@
                     "selectedSummary": "Đã chọn tổ hợp gồm {count} kháng sinh.",
                     "selectPrompt": "Chọn một lựa chọn phác đồ ở trên để xác nhận.",
                     "saving": "Đang lưu phác đồ...",
-                    "confirmButton": "Xác nhận phác đồ đã chọn"
+                    "confirmButton": "Xác nhận phác đồ đã chọn",
+                    "searchPlaceholder": "Tìm kháng sinh trong phác đồ...",
+                    "searchEmpty": "Không tìm thấy phác đồ nào chứa kháng sinh phù hợp.",
+                    "customSelectedHint": "Bạn đang có thuốc tự chọn. Chọn phác đồ này sẽ bỏ các thuốc tự chọn hiện tại.",
+                    "reserveWarning": "Lưu ý: Phác đồ đã chọn có kháng sinh nhóm <bold>Reserve</bold> (kháng sinh dự trữ ưu tiên quản lý nghiêm ngặt).",
+                    "reserveModalTitle": "Cảnh báo kháng sinh nhóm Reserve",
+                    "reserveModalDescription": "Phác đồ bạn chọn có chứa kháng sinh thuộc nhóm <bold>Reserve</bold>. Bạn có chắc chắn muốn tiếp tục xác nhận không?",
+                    "reserveModalCancel": "Hủy & chọn lại",
+                    "reserveModalConfirm": "Vẫn tiếp tục xác nhận"
                 },
                 "cdss": {
                     "title": "Chi tiết lập luận hệ thống (CDSS)",
@@ -1919,7 +1972,9 @@
                     "reasonPlaceholder": "VD: Nghi ngờ vi khuẩn đa kháng, tiền sử thất bại điều trị trước đó...",
                     "helperText": "Cần chọn ít nhất 1 kháng sinh và nhập đầy đủ lý do.",
                     "saving": "Đang kiểm tra & lưu...",
-                    "confirmButton": "Xác nhận điều trị tự chọn"
+                    "confirmButton": "Xác nhận điều trị tự chọn",
+                    "protocolSelectedHint": "Bạn đang chọn phác đồ khuyến cáo. Chọn thuốc tự do sẽ bỏ phác đồ đang chọn.",
+                    "allergyExcluded": "Đã ẩn {count} kháng sinh bị dị ứng."
                 },
                 "errors": {
                     "confirmFailed": "Xác nhận phác đồ thất bại.",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
 	AlertTriangle,
@@ -52,7 +53,6 @@ import {
 import {
 	CloseTreatmentPlanDialog,
 	ReviewTreatmentPlanDialog,
-	TreatmentPlanDetailDialog,
 } from "../treatment-plans";
 
 function calculateAge(dobString: string): number {
@@ -244,7 +244,6 @@ export function PatientDetail({ id, isHeadDepartmentDoctor = false }: PatientDet
 	const [kinToDelete, setKinToDelete] = useState<NextOfKinItem | null>(null);
 
 	const [planFilter, setPlanFilter] = useState<"ALL" | "IN_PROGRESS" | "NOT_ADHERE">("ALL");
-	const [detailPlanId, setDetailPlanId] = useState<string | null>(null);
 	const [closingPlanId, setClosingPlanId] = useState<string | null>(null);
 	const [reviewingPlan, setReviewingPlan] = useState<PatientTreatmentPlanItem | null>(null);
 
@@ -252,6 +251,14 @@ export function PatientDetail({ id, isHeadDepartmentDoctor = false }: PatientDet
 	const sortedPlans = useMemo(() => {
 		if (!treatmentPlans) return [];
 		return treatmentPlans;
+	}, [treatmentPlans]);
+
+	const planNumberById = useMemo(() => {
+		const ordered = [...(treatmentPlans ?? [])].sort(
+			(a, b) =>
+				new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+		);
+		return new Map(ordered.map((p, idx) => [p.id, idx + 1]));
 	}, [treatmentPlans]);
 
 	const inProgressCount = useMemo(
@@ -307,6 +314,22 @@ export function PatientDetail({ id, isHeadDepartmentDoctor = false }: PatientDet
 		overweight: tDetail("bmi.overweight"),
 	});
 	const notDischargedLabel = tDetail("notDischarged");
+
+	const admissionDate = new Date(patient.admission);
+	const treatmentEndDate = patient.discharge
+		? new Date(patient.discharge)
+		: new Date();
+	const treatmentDurationDays =
+		!Number.isNaN(admissionDate.getTime()) &&
+		!Number.isNaN(treatmentEndDate.getTime())
+			? Math.max(
+					0,
+					Math.floor(
+						(treatmentEndDate.getTime() - admissionDate.getTime()) /
+							86400000
+					)
+				)
+			: null;
 
 	const handleUpdateSubmit = (data: UpdatePatientRequest) => {
 		updateMutation.mutate(
@@ -571,6 +594,18 @@ export function PatientDetail({ id, isHeadDepartmentDoctor = false }: PatientDet
 								notDischargedLabel,
 								locale
 							)}
+						</span>
+					</div>
+					<div className="flex items-center justify-between sm:justify-start gap-2 bg-muted/50 dark:bg-muted/30 px-3.5 py-2 rounded-lg border border-border">
+						<span className="text-muted-foreground">
+							{tDetail("meta.treatmentDuration")}
+						</span>
+						<span className="font-semibold text-foreground">
+							{treatmentDurationDays !== null
+								? tDetail("meta.treatmentDays", {
+										count: treatmentDurationDays,
+									})
+								: notDischargedLabel}
 						</span>
 					</div>
 				</div>
@@ -851,16 +886,26 @@ export function PatientDetail({ id, isHeadDepartmentDoctor = false }: PatientDet
 														</Button>
 													)}
 											</div>
-
-											<span
-												className="text-xs font-mono text-muted-foreground"
-												title={plan.id}
-											>
-												ID: #{plan.id.slice(0, 8)}
-											</span>
 										</div>
 
 										<div className="mt-3 pt-3 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-muted-foreground">
+											<div className="flex items-center gap-1.5">
+												<Clock className="w-3.5 h-3.5" />
+												<span>
+													{tDetail.rich("plansSection.createdAt", {
+														time: formatDateTimeLocalized(
+															plan.createdAt,
+															notDischargedLabel,
+															locale
+														),
+														strong: (chunks) => (
+															<strong className="text-foreground font-medium">
+																{chunks}
+															</strong>
+														),
+													})}
+												</span>
+											</div>
 											<div className="flex items-center gap-1.5">
 												<Clock className="w-3.5 h-3.5" />
 												<span>
@@ -894,13 +939,22 @@ export function PatientDetail({ id, isHeadDepartmentDoctor = false }: PatientDet
 												)}
 
 												<Button
-													type="button"
+													asChild
 													variant="ghost"
 													size="sm"
-													onClick={() => setDetailPlanId(plan.id)}
 													className="h-7 px-2.5 text-xs text-primary hover:text-primary hover:bg-primary/10 font-semibold"
 												>
-													{tDetail("plansSection.viewDetailButton")}
+													<Link
+														href={`/doctor/patients/${encodeURIComponent(
+															patient.medicalRecordCode
+														)}/treatment-plans/${
+															planNumberById.get(plan.id) ?? 1
+														}`}
+														target="_blank"
+														rel="noopener noreferrer"
+													>
+														{tDetail("plansSection.viewDetailButton")}
+													</Link>
 												</Button>
 											</div>
 										</div>
@@ -1056,13 +1110,7 @@ export function PatientDetail({ id, isHeadDepartmentDoctor = false }: PatientDet
 				isPending={reviewPlanMutation.isPending}
 			/>
 
-			{/* 8. Treatment Plan Detail Modal */}
-			<TreatmentPlanDetailDialog
-				planId={detailPlanId}
-				onClose={() => setDetailPlanId(null)}
-			/>
-
-			{/* 9. Open Treatment Plan Alert (blocks creating a new treatment) */}
+			{/* 8. Open Treatment Plan Alert (blocks creating a new treatment) */}
 			<AlertDialog
 				open={isOpenPlanErrorOpen}
 				onOpenChange={setIsOpenPlanErrorOpen}

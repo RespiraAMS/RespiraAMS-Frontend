@@ -12,7 +12,6 @@ import {
 	User,
 	Fingerprint,
 	CheckCircle2,
-	IdCard,
 	Loader2,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -297,32 +296,6 @@ export function ProfileAvatarCard({
 
 			{/* ── System Identification Info ── */}
 			<div className="rounded-[10px] border border-border/60 bg-muted/50 p-3 text-[11px] text-muted-foreground space-y-1.5">
-				<div className="flex items-center justify-between">
-					<span className="flex items-center gap-1 text-muted-foreground">
-						<IdCard className="h-3 w-3" />
-						{t("avatarCard.profileId")}
-					</span>
-					<span
-						className="font-mono font-medium text-foreground truncate max-w-[140px]"
-						title={doctor.doctorId || doctor.id}
-					>
-						{doctor.doctorId || doctor.id || "N/A"}
-					</span>
-				</div>
-				{doctor.accountId && (
-					<div className="flex items-center justify-between">
-						<span className="flex items-center gap-1 text-muted-foreground">
-							<Fingerprint className="h-3 w-3" />
-							{t("avatarCard.accountId")}
-						</span>
-						<span
-							className="font-mono font-medium text-foreground truncate max-w-[140px]"
-							title={doctor.accountId}
-						>
-							{doctor.accountId}
-						</span>
-					</div>
-				)}
 				{doctor.createdAt && (
 					<div className="flex items-center justify-between">
 						<span className="flex items-center gap-1 text-muted-foreground">

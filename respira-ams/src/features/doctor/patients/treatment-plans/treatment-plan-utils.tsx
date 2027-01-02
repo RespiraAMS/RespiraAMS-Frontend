@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 
 const KNOWN_SEVERITIES = new Set(["Mild", "Moderate", "Severe", "Critical"]);
-const KNOWN_SITES = new Set(["Outpatient", "Inpatient", "ICU"]);
+const KNOWN_SITES = new Set(["Outpatient", "Inpatient", "ICU", "IntensiveCareUnit"]);
 
 export function AwareBadge({ classification }: { classification: string }) {
 	switch (classification) {
@@ -11,6 +11,12 @@ export function AwareBadge({ classification }: { classification: string }) {
 			return (
 				<span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
 					Access
+				</span>
+			);
+		case "AccessWatch":
+			return (
+				<span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-teal-500/15 text-teal-700 dark:text-teal-400 border border-teal-500/30">
+					Access-Watch
 				</span>
 			);
 		case "Watch":
@@ -23,6 +29,18 @@ export function AwareBadge({ classification }: { classification: string }) {
 			return (
 				<span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-500/30">
 					Reserve
+				</span>
+			);
+		case "Others":
+			return (
+				<span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-700 dark:text-sky-400 border border-sky-500/30">
+					Others
+				</span>
+			);
+		case "Unclassified":
+			return (
+				<span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-muted text-muted-foreground border border-border">
+					Unclassified
 				</span>
 			);
 		default:
@@ -70,7 +88,8 @@ export function translateSite(
 		case "Inpatient":
 			return "Nội trú";
 		case "ICU":
-			return "Hồi sức tích cực";
+		case "IntensiveCareUnit":
+			return "Hồi sức tích cực (ICU)";
 		default:
 			return site;
 	}
