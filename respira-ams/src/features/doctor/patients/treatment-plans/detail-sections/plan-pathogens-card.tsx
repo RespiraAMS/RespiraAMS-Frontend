@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle, Biohazard } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Badge } from "@/components/ui/badge";
@@ -18,9 +18,10 @@ export function PlanPathogensCard({
 	const t = useTranslations("doctor.patients.treatmentPlan.pathogens");
 
 	return (
-		<div className="rounded-xl border border-border bg-card text-card-foreground p-4 space-y-3">
-			<h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-				{t("title")}
+		<div className="rounded-2xl border border-border bg-card text-card-foreground p-5 sm:p-6 space-y-4 shadow-2xs">
+			<h4 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
+				<Biohazard className="h-4 w-4 text-primary" />
+				<span>{t("title")}</span>
 			</h4>
 
 			{heavySuspected && heavySuspected.length > 0 && (

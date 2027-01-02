@@ -1296,6 +1296,7 @@
                 "medicines": {
                     "title": "Kháng sinh đã chỉ định",
                     "empty": "Không có kháng sinh được chỉ định.",
+                    "allergyLabel": "Dị ứng kháng sinh",
                     "choiceReasonLabel": "Lý do lựa chọn thuốc:",
                     "closeReasonLabel": "Lý do đóng phác đồ:"
                 },
@@ -1309,7 +1310,21 @@
                     "groupHeader": "Nhóm phác đồ #{index} - {severity} ({site})",
                     "criteriaLabel": "Tiêu chí: {criteria}",
                     "expand": "Xem chi tiết",
-                    "collapse": "Thu gọn"
+                    "collapse": "Thu gọn",
+                    "searchPlaceholder": "Tìm theo tên kháng sinh hoặc tiêu chí...",
+                    "filterAwareLabel": "Phân loại AWaRe",
+                    "filterAll": "Tất cả",
+                    "resultCount": "Hiển thị {count}/{total} phác đồ",
+                    "clearFilter": "Xoá bộ lọc",
+                    "emptyFilter": "Không có phác đồ nào phù hợp với bộ lọc hiện tại."
+                },
+                "aware": {
+                    "Access": "Access",
+                    "AccessWatch": "Access-Watch",
+                    "Watch": "Watch",
+                    "Reserve": "Reserve",
+                    "Others": "Others",
+                    "Unclassified": "Unclassified"
                 },
                 "metrics": {
                     "title": "Thang điểm đánh giá mức độ nặng",
@@ -1340,17 +1355,20 @@
                         }
                     }
                 },
-                "detailDialog": {
+                "detailPage": {
                     "title": "Chi tiết Kế hoạch điều trị",
+                    "backToPatient": "Quay lại chi tiết bệnh nhân",
+                    "notFound": "Không tìm thấy kế hoạch điều trị.",
+                    "notFoundDescription": "Kế hoạch điều trị có thể đã bị xóa hoặc đường dẫn không hợp lệ.",
                     "loadError": "Không thể tải dữ liệu chi tiết kế hoạch điều trị.",
-                    "patientLabel": "Bệnh nhân:",
-                    "doctorLabel": "Bác sĩ thực hiện:",
+                    "patientLabel": "Bệnh nhân",
+                    "doctorLabel": "Bác sĩ thực hiện",
                     "doctorLoading": "Đang tải...",
                     "doctorFallback": "BS ({id}...)",
-                    "statusLabel": "Trạng thái:",
+                    "statusLabel": "Trạng thái",
                     "statusInProgress": "Đang tiến hành",
                     "statusClosed": "Đã đóng",
-                    "adherenceLabel": "Tuân thủ:",
+                    "adherenceLabel": "Tuân thủ",
                     "diagnosisLoading": "Đang tải chẩn đoán...",
                     "diagnosisError": "Không thể tải dữ liệu chẩn đoán."
                 }

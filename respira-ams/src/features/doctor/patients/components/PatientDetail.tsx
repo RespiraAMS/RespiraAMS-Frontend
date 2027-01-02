@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
 	AlertTriangle,
@@ -52,7 +53,6 @@ import {
 import {
 	CloseTreatmentPlanDialog,
 	ReviewTreatmentPlanDialog,
-	TreatmentPlanDetailDialog,
 } from "../treatment-plans";
 
 function calculateAge(dobString: string): number {
@@ -244,7 +244,6 @@ export function PatientDetail({ id, isHeadDepartmentDoctor = false }: PatientDet
 	const [kinToDelete, setKinToDelete] = useState<NextOfKinItem | null>(null);
 
 	const [planFilter, setPlanFilter] = useState<"ALL" | "IN_PROGRESS" | "NOT_ADHERE">("ALL");
-	const [detailPlanId, setDetailPlanId] = useState<string | null>(null);
 	const [closingPlanId, setClosingPlanId] = useState<string | null>(null);
 	const [reviewingPlan, setReviewingPlan] = useState<PatientTreatmentPlanItem | null>(null);
 
@@ -252,6 +251,14 @@ export function PatientDetail({ id, isHeadDepartmentDoctor = false }: PatientDet
 	const sortedPlans = useMemo(() => {
 		if (!treatmentPlans) return [];
 		return treatmentPlans;
+	}, [treatmentPlans]);
+
+	const planNumberById = useMemo(() => {
+		const ordered = [...(treatmentPlans ?? [])].sort(
+			(a, b) =>
+				new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+		);
+		return new Map(ordered.map((p, idx) => [p.id, idx + 1]));
 	}, [treatmentPlans]);
 
 	const inProgressCount = useMemo(
@@ -932,13 +939,22 @@ export function PatientDetail({ id, isHeadDepartmentDoctor = false }: PatientDet
 												)}
 
 												<Button
-													type="button"
+													asChild
 													variant="ghost"
 													size="sm"
-													onClick={() => setDetailPlanId(plan.id)}
 													className="h-7 px-2.5 text-xs text-primary hover:text-primary hover:bg-primary/10 font-semibold"
 												>
-													{tDetail("plansSection.viewDetailButton")}
+													<Link
+														href={`/doctor/patients/${encodeURIComponent(
+															patient.medicalRecordCode
+														)}/treatment-plans/${
+															planNumberById.get(plan.id) ?? 1
+														}`}
+														target="_blank"
+														rel="noopener noreferrer"
+													>
+														{tDetail("plansSection.viewDetailButton")}
+													</Link>
 												</Button>
 											</div>
 										</div>
@@ -1094,13 +1110,7 @@ export function PatientDetail({ id, isHeadDepartmentDoctor = false }: PatientDet
 				isPending={reviewPlanMutation.isPending}
 			/>
 
-			{/* 8. Treatment Plan Detail Modal */}
-			<TreatmentPlanDetailDialog
-				planId={detailPlanId}
-				onClose={() => setDetailPlanId(null)}
-			/>
-
-			{/* 9. Open Treatment Plan Alert (blocks creating a new treatment) */}
+			{/* 8. Open Treatment Plan Alert (blocks creating a new treatment) */}
 			<AlertDialog
 				open={isOpenPlanErrorOpen}
 				onOpenChange={setIsOpenPlanErrorOpen}

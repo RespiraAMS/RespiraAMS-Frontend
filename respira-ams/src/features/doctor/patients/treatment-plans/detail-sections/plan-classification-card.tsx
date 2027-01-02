@@ -1,6 +1,6 @@
 "use client";
 
-import { ShieldAlert, Stethoscope } from "lucide-react";
+import { Stethoscope } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Badge } from "@/components/ui/badge";
@@ -17,10 +17,6 @@ interface PlanClassificationCardProps {
 export function PlanClassificationCard({ diagnosis }: PlanClassificationCardProps) {
 	const t = useTranslations("doctor.patients.treatmentPlan");
 
-	const hasAllergies =
-		diagnosis.allergy?.type === "Yes" &&
-		diagnosis.allergy.allergicAntibiotics.length > 0;
-
 	const severityLabel = KNOWN_SEVERITIES.has(diagnosis.severity)
 		? t(`severity.${diagnosis.severity}`)
 		: translateSeverity(diagnosis.severity);
@@ -30,41 +26,30 @@ export function PlanClassificationCard({ diagnosis }: PlanClassificationCardProp
 		: translateSite(diagnosis.treatmentSite);
 
 	return (
-		<div className="rounded-xl border border-border bg-card text-card-foreground p-4 space-y-3">
-			<h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-				<Stethoscope className="w-4 h-4 text-primary" /> {t("classification.title")}
+		<div className="rounded-2xl border border-border bg-card text-card-foreground p-5 sm:p-6 space-y-4 shadow-2xs">
+			<h4 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
+				<Stethoscope className="h-4 w-4 text-primary" />
+				<span>{t("classification.title")}</span>
 			</h4>
 
-			<div className="grid grid-cols-2 gap-2.5">
-				<div className="p-2.5 rounded-lg bg-muted/50 dark:bg-muted/30 border border-border">
+			<div className="grid grid-cols-2 gap-3">
+				<div className="p-4 rounded-xl bg-muted/50 dark:bg-muted/30 border border-border">
 					<span className="text-xs text-muted-foreground block">
 						{t("classification.severityLabel")}
 					</span>
-					<span className="font-bold text-foreground">{severityLabel}</span>
+					<span className="mt-1 block text-lg font-bold text-foreground">
+						{severityLabel}
+					</span>
 				</div>
-				<div className="p-2.5 rounded-lg bg-muted/50 dark:bg-muted/30 border border-border">
+				<div className="p-4 rounded-xl bg-muted/50 dark:bg-muted/30 border border-border">
 					<span className="text-xs text-muted-foreground block">
 						{t("classification.treatmentSiteLabel")}
 					</span>
-					<span className="font-bold text-foreground">{siteLabel}</span>
+					<span className="mt-1 block text-lg font-bold text-foreground">
+						{siteLabel}
+					</span>
 				</div>
 			</div>
-
-			{hasAllergies && (
-				<div className="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/30 flex items-start gap-2">
-					<ShieldAlert className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
-					<div className="text-xs">
-						<span className="font-semibold text-rose-700 dark:text-rose-400">
-							{t("classification.antibioticAllergyLabel")}{" "}
-						</span>
-						<span className="text-foreground font-medium">
-							{diagnosis.allergy.allergicAntibiotics
-								.map((a) => a.name)
-								.join(", ")}
-						</span>
-					</div>
-				</div>
-			)}
 
 			{diagnosis.otherInfections?.length > 0 && (
 				<div className="text-xs">

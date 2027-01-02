@@ -333,6 +333,7 @@
             },
             "validation": {
                 "nameRequired": "Please enter pathogen name!",
+                "nameDuplicate": "Pathogen name already exists.",
                 "descriptionRequired": "Please enter description!"
             },
             "table": {
@@ -1174,6 +1175,9 @@
                 "colFullName": "Full Name",
                 "colDobAge": "DOB / Age",
                 "colGender": "Gender",
+                "colAdmissionTime": "Admission Time",
+                "colTreatmentDuration": "Treatment Duration",
+                "treatmentDays": "{count} days",
                 "colStatus": "Status",
                 "ageYears": "({age} yrs)",
                 "empty": "No patient records found.",
@@ -1292,6 +1296,7 @@
                 "medicines": {
                     "title": "Prescribed Antibiotics",
                     "empty": "No antibiotics prescribed.",
+                    "allergyLabel": "Antibiotic Allergy",
                     "choiceReasonLabel": "Reason for Medicine Selection:",
                     "closeReasonLabel": "Reason for Closing Regimen:"
                 },
@@ -1305,7 +1310,21 @@
                     "groupHeader": "Regimen Group #{index} - {severity} ({site})",
                     "criteriaLabel": "Criteria: {criteria}",
                     "expand": "Show details",
-                    "collapse": "Collapse"
+                    "collapse": "Collapse",
+                    "searchPlaceholder": "Search by antibiotic name or criteria...",
+                    "filterAwareLabel": "AWaRe classification",
+                    "filterAll": "All",
+                    "resultCount": "Showing {count}/{total} regimens",
+                    "clearFilter": "Clear filters",
+                    "emptyFilter": "No regimen matches the current filters."
+                },
+                "aware": {
+                    "Access": "Access",
+                    "AccessWatch": "Access-Watch",
+                    "Watch": "Watch",
+                    "Reserve": "Reserve",
+                    "Others": "Others",
+                    "Unclassified": "Unclassified"
                 },
                 "metrics": {
                     "title": "Severity Assessment Scales",
@@ -1336,17 +1355,20 @@
                         }
                     }
                 },
-                "detailDialog": {
+                "detailPage": {
                     "title": "Treatment Plan Details",
+                    "backToPatient": "Back to patient details",
+                    "notFound": "Treatment plan not found.",
+                    "notFoundDescription": "The treatment plan may have been deleted or the link is invalid.",
                     "loadError": "Unable to load treatment plan details.",
-                    "patientLabel": "Patient:",
-                    "doctorLabel": "Attending doctor:",
+                    "patientLabel": "Patient",
+                    "doctorLabel": "Attending doctor",
                     "doctorLoading": "Loading...",
                     "doctorFallback": "Dr. ({id}...)",
-                    "statusLabel": "Status:",
+                    "statusLabel": "Status",
                     "statusInProgress": "In progress",
                     "statusClosed": "Closed",
-                    "adherenceLabel": "Adherence:",
+                    "adherenceLabel": "Adherence",
                     "diagnosisLoading": "Loading diagnosis...",
                     "diagnosisError": "Unable to load diagnosis data."
                 }
@@ -1375,8 +1397,10 @@
                     "healthInsuranceCard": "Insurance Card:",
                     "healthInsuranceCardShort": "Insurance ID",
                     "copyHealthInsuranceCard": "Copy health insurance card number",
-                    "admission": "Admitted:",
-                    "discharge": "Discharged:"
+                    "admission": "Admission time:",
+                    "discharge": "Discharged:",
+                    "treatmentDuration": "Treatment duration:",
+                    "treatmentDays": "{count} days"
                 },
                 "biometrics": {
                     "title": "Biometrics",

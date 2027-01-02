@@ -65,6 +65,24 @@ export function usePatientDetail(id: string, options?: { enabled?: boolean }) {
     });
 }
 
+export function usePatientByMedicalRecordCode(code: string) {
+    return useQuery({
+        queryKey: ["patients", "by-medical-record-code", code],
+        queryFn: async () => {
+            const res = await getPatientsList(1, 20, code);
+            const target = code.trim().toLowerCase();
+            const match = res.items.find(
+                (p) => p.medicalRecordCode?.trim().toLowerCase() === target
+            );
+            if (!match) throw new Error("Patient not found");
+            return match;
+        },
+        enabled: !!code.trim(),
+        staleTime: 5 * 60 * 1000,
+        retry: 1,
+    });
+}
+
 export function useTreatmentPlanDetail(id: string | null) {
     return useQuery({
         queryKey: treatmentPlanKeys.detail(id ?? ""),
