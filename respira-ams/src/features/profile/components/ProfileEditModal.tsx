@@ -653,7 +653,9 @@ export function ProfileEditModal({
 								<select
 									value={form.position}
 									onChange={onChange("position")}
-									className="h-9 w-full rounded-[8px] border border-input bg-background px-3 text-xs text-foreground focus:border-primary focus:outline-hidden"
+									disabled
+									title={t("editModal.academic.positionLockedHint")}
+									className="h-9 w-full rounded-[8px] border border-input bg-background px-3 text-xs text-foreground focus:border-primary focus:outline-hidden disabled:cursor-not-allowed disabled:opacity-60"
 								>
 									{positionOptions.map((opt) => (
 										<option key={opt.value} value={opt.value}>
@@ -661,6 +663,9 @@ export function ProfileEditModal({
 										</option>
 									))}
 								</select>
+								<p className="mt-1 text-[11px] text-muted-foreground">
+									{t("editModal.academic.positionLockedHint")}
+								</p>
 							</div>
 
 							{/* Học hàm */}

@@ -42,10 +42,15 @@ export function ProfileQualificationsCard({
 	const [isLoadingColleagues, setIsLoadingColleagues] = useState(false);
 	const [colleagueTotal, setColleagueTotal] = useState(0);
 
+	const trimmedColleagueSearch = colleagueSearch.trim();
+	const isColleagueSearchTooShort = trimmedColleagueSearch.length === 1;
+
 	useEffect(() => {
 		if (activeTab !== "colleagues") return;
+		// Require at least 2 characters before running a search query.
+		if (trimmedColleagueSearch.length === 1) return;
 
-		const searchTerm = colleagueSearch.trim();
+		const searchTerm = trimmedColleagueSearch;
 		let isMounted = true;
 
 		const timer = setTimeout(() => {
@@ -83,7 +88,7 @@ export function ProfileQualificationsCard({
 			isMounted = false;
 			clearTimeout(timer);
 		};
-	}, [activeTab, colleagueSearch]);
+	}, [activeTab, trimmedColleagueSearch]);
 
 	const positionText = getPositionLabel(doctor.position || "StaffDoctor", t);
 	const academicTitleText =
@@ -249,7 +254,11 @@ export function ProfileQualificationsCard({
 						</div>
 					</div>
 
-					{isLoadingColleagues ? (
+					{isColleagueSearchTooShort ? (
+						<div className="text-center py-8 text-xs text-muted-foreground">
+							{t("qualificationsCard.colleagues.searchMinChars")}
+						</div>
+					) : isLoadingColleagues ? (
 						<div className="flex items-center justify-center py-10 text-muted-foreground text-xs gap-2">
 							<Loader2 className="h-4 w-4 animate-spin text-primary" />
 							<span>{t("qualificationsCard.colleagues.loading")}</span>

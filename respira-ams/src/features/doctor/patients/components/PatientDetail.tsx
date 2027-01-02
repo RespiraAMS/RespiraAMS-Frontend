@@ -851,13 +851,6 @@ export function PatientDetail({ id, isHeadDepartmentDoctor = false }: PatientDet
 														</Button>
 													)}
 											</div>
-
-											<span
-												className="text-xs font-mono text-muted-foreground"
-												title={plan.id}
-											>
-												ID: #{plan.id.slice(0, 8)}
-											</span>
 										</div>
 
 										<div className="mt-3 pt-3 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-muted-foreground">

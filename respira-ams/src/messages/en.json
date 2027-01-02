@@ -843,7 +843,8 @@
                 "noFactors": "No specific factors",
                 "riskFactorsHeading": "Risk Factors",
                 "criteriaHeading": "Criteria",
-                "showMoreRegimens": "+ Show {count} more options ({remaining} left)"
+                "showMoreRegimens": "+ Show {count} more options ({remaining} left)",
+                "showLessRegimens": "Show less"
             },
             "form": {
                 "severityLabel": "Severity Level",
@@ -1026,7 +1027,8 @@
                     "searchPlaceholder": "Search by full name or Citizen ID...",
                     "loading": "Loading physician directory...",
                     "emptySearch": "No physicians matched \"{query}\".",
-                    "emptyDefault": "Enter a full name or Citizen ID to search colleagues."
+                    "emptyDefault": "Enter a full name or Citizen ID to search colleagues.",
+                    "searchMinChars": "Enter at least 2 characters to search colleagues."
                 }
             },
             "statsCards": {
@@ -1087,6 +1089,7 @@
                 },
                 "academic": {
                     "positionLabel": "Hospital Position",
+                    "positionLockedHint": "Position is managed by the administrator and cannot be changed here.",
                     "academicTitleLabel": "Academic Title",
                     "degreesLabel": "Awarded Medical Degrees & Diplomas",
                     "degreesHint": "You can select multiple applicable medical degrees or diplomas."
@@ -1199,7 +1202,7 @@
             "form": {
                 "lastNameLabel": "Last Name",
                 "lastNamePlaceholder": "e.g., Nguyen",
-                "firstNameLabel": "First & Middle Name",
+                "firstNameLabel": "First Name",
                 "firstNamePlaceholder": "e.g., Van An",
                 "medicalRecordCodeLabel": "Medical Record ID",
                 "medicalRecordCodePlaceholder": "e.g., BA-12345-122",
@@ -1225,6 +1228,7 @@
                 "phoneInvalid": "Invalid Vietnamese phone number (e.g., 0912345678)",
                 "dobRequired": "Date of birth is required",
                 "dobInvalid": "Invalid date of birth format",
+                "dobFuture": "Date of birth cannot be in the future.",
                 "heightNumber": "Height must be a number",
                 "heightMin": "Height must be greater than 0",
                 "heightMax": "Invalid height value",
@@ -1299,7 +1303,9 @@
                 "protocols": {
                     "title": "System Recommended Regimens ({count})",
                     "groupHeader": "Regimen Group #{index} - {severity} ({site})",
-                    "criteriaLabel": "Criteria: {criteria}"
+                    "criteriaLabel": "Criteria: {criteria}",
+                    "expand": "Show details",
+                    "collapse": "Collapse"
                 },
                 "metrics": {
                     "title": "Severity Assessment Scales",
@@ -1317,7 +1323,7 @@
                 },
                 "reviewDialog": {
                     "title": "Evaluate Regimen Adherence",
-                    "description": "Classify adherence validity for treatment plan <mono>#{planId}</mono>.",
+                    "description": "Classify adherence validity for this treatment plan.",
                     "confirmButton": "Save Evaluation",
                     "options": {
                         "NotAdhereValid": {

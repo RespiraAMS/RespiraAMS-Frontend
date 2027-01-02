@@ -31,6 +31,14 @@ interface PatientFormProps {
 	isPending?: boolean;
 }
 
+function getTodayLocalISODate(): string {
+	const now = new Date();
+	const year = now.getFullYear();
+	const month = String(now.getMonth() + 1).padStart(2, "0");
+	const day = String(now.getDate()).padStart(2, "0");
+	return `${year}-${month}-${day}`;
+}
+
 function splitFullName(fullName: string): { lastName: string; firstName: string } {
 	const parts = fullName.trim().split(/\s+/);
 	if (parts.length <= 1) {
@@ -49,6 +57,7 @@ export function PatientForm({ initialData, onSubmit, onCancel, isPending }: Pati
 	const tCommon = useTranslations("common");
 
 	const isEdit = !!initialData;
+	const todayIso = useMemo(() => getTodayLocalISODate(), []);
 
 	const formSchema = useMemo(() => {
 		return z.object({
@@ -62,7 +71,8 @@ export function PatientForm({ initialData, onSubmit, onCancel, isPending }: Pati
 			dateOfBirth: z
 				.string()
 				.min(1, tVal("dobRequired"))
-				.regex(RFC3339_DATE_REGEX, tVal("dobInvalid")),
+				.regex(RFC3339_DATE_REGEX, tVal("dobInvalid"))
+				.refine((value) => value <= todayIso, tVal("dobFuture")),
 			gender: z.enum(["Male", "Female"]),
 			height: z
 				.number({ error: tVal("heightNumber") })
@@ -80,7 +90,7 @@ export function PatientForm({ initialData, onSubmit, onCancel, isPending }: Pati
 			address: z.string().trim().min(1, tVal("addressRequired")),
 			city: z.string().trim().min(1, tVal("cityRequired")),
 		});
-	}, [tVal]);
+	}, [tVal, todayIso]);
 
 	type FormValues = z.infer<typeof formSchema>;
 
@@ -221,6 +231,7 @@ export function PatientForm({ initialData, onSubmit, onCancel, isPending }: Pati
 					<Input
 						type="date"
 						{...register("dateOfBirth")}
+						max={todayIso}
 						disabled={isPending}
 						className="bg-background text-foreground border-input"
 					/>

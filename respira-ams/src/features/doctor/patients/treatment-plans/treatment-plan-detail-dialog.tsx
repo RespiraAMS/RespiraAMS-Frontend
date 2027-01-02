@@ -76,11 +76,6 @@ export function TreatmentPlanDetailDialog({
 					<DialogTitle className="flex items-center gap-2 text-xl text-foreground">
 						<FileText className="w-5 h-5 text-primary" />
 						{t("title")}
-						{plan && (
-							<span className="text-xs font-mono font-normal text-muted-foreground bg-muted border border-border px-2 py-0.5 rounded">
-								#{plan.id.slice(0, 8)}
-							</span>
-						)}
 					</DialogTitle>
 				</DialogHeader>
 
