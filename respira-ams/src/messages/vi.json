@@ -1233,6 +1233,7 @@
                 "dobRequired": "Bắt buộc chọn ngày sinh",
                 "dobInvalid": "Ngày sinh sai định dạng",
                 "dobFuture": "Ngày sinh không được ở tương lai.",
+                "dobMinAge": "Bệnh nhân phải từ đủ 16 tuổi trở lên.",
                 "heightNumber": "Chiều cao phải là số",
                 "heightMin": "Chiều cao phải lớn hơn 0",
                 "heightMax": "Chiều cao không hợp lệ",
@@ -1334,7 +1335,7 @@
                 },
                 "closeDialog": {
                     "title": "Đóng kế hoạch điều trị",
-                    "description": "Kế hoạch <mono>#{planId}</mono> sẽ chuyển sang trạng thái đã đóng và không thể hoàn tác.",
+                    "description": "Kế hoạch điều trị sẽ chuyển sang trạng thái đã đóng và không thể hoàn tác.",
                     "reasonLabel": "Lý do đóng phác đồ",
                     "reasonPlaceholder": "Nhập lý do kết thúc / thay đổi phác đồ điều trị...",
                     "reasonRequired": "Vui lòng nhập lý do đóng kế hoạch điều trị.",
@@ -1364,7 +1365,7 @@
                     "patientLabel": "Bệnh nhân",
                     "doctorLabel": "Bác sĩ thực hiện",
                     "doctorLoading": "Đang tải...",
-                    "doctorFallback": "BS ({id}...)",
+                    "doctorFallback": "Bác sĩ",
                     "statusLabel": "Trạng thái",
                     "statusInProgress": "Đang tiến hành",
                     "statusClosed": "Đã đóng",
@@ -1578,7 +1579,7 @@
                 "generalReport": "Báo cáo tổng quát",
                 "general": "Tổng quát",
                 "loading": "Đang tải thông tin BS...",
-                "fallbackName": "BS ({id}...)",
+                "fallbackName": "Bác sĩ",
                 "prefixes": {
                     "Professor": "GS.",
                     "AssociateProfessor": "PGS.",
@@ -1786,7 +1787,7 @@
                 "sectionTitle": "Hồ sơ bệnh nhân điều trị",
                 "previousDiagnosisRef": "Đã tham chiếu chỉ số từ lần điều trị gần nhất",
                 "loading": "Đang tải thông tin bệnh nhân...",
-                "fallbackId": "Mã bệnh nhân: {id}",
+                "fallbackName": "Bệnh nhân",
                 "age": "{age} tuổi",
                 "gender": {
                     "male": "Nam",

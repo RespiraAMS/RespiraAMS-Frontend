@@ -111,7 +111,7 @@ export function TreatmentPlanDetailPage({
 				: tDoctors("prefixes.Default")
 		);
 	} else if (plan?.doctorId) {
-		doctorName = t("doctorFallback", { id: plan.doctorId.slice(0, 8) });
+		doctorName = t("doctorFallback");
 	}
 
 	const statusLabel = plan

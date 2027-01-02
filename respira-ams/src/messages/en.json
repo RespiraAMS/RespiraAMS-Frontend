@@ -1233,6 +1233,7 @@
                 "dobRequired": "Date of birth is required",
                 "dobInvalid": "Invalid date of birth format",
                 "dobFuture": "Date of birth cannot be in the future.",
+                "dobMinAge": "Patient must be at least 16 years old.",
                 "heightNumber": "Height must be a number",
                 "heightMin": "Height must be greater than 0",
                 "heightMax": "Invalid height value",
@@ -1334,7 +1335,7 @@
                 },
                 "closeDialog": {
                     "title": "Close Treatment Plan",
-                    "description": "Treatment plan <mono>#{planId}</mono> will be marked as closed and cannot be undone.",
+                    "description": "The treatment plan will be marked as closed and cannot be undone.",
                     "reasonLabel": "Reason for Closing Regimen",
                     "reasonPlaceholder": "Enter reason for ending or modifying the treatment plan...",
                     "reasonRequired": "Please enter a reason for closing the treatment plan.",
@@ -1364,7 +1365,7 @@
                     "patientLabel": "Patient",
                     "doctorLabel": "Attending doctor",
                     "doctorLoading": "Loading...",
-                    "doctorFallback": "Dr. ({id}...)",
+                    "doctorFallback": "Doctor",
                     "statusLabel": "Status",
                     "statusInProgress": "In progress",
                     "statusClosed": "Closed",
@@ -1578,7 +1579,7 @@
                 "generalReport": "General Report",
                 "general": "General",
                 "loading": "Loading physician info...",
-                "fallbackName": "Dr. ({id}...)",
+                "fallbackName": "Doctor",
                 "prefixes": {
                     "Professor": "Prof.",
                     "AssociateProfessor": "Assoc. Prof.",
@@ -1786,7 +1787,7 @@
                 "sectionTitle": "Treating Patient Profile",
                 "previousDiagnosisRef": "Referenced clinical metrics from the most recent treatment",
                 "loading": "Loading patient information...",
-                "fallbackId": "Patient ID: {id}",
+                "fallbackName": "Patient",
                 "age": "{age} yrs",
                 "gender": {
                     "male": "Male",
