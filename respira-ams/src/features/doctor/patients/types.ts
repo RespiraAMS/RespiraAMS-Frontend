@@ -16,6 +16,8 @@ export interface PatientItem {
     gender: Gender;
     medicalRecordCode: string;
     treatmentOutcome: TreatmentOutcome;
+    admission: string;
+    inTreatmentDateCount: number;
 }
 
 export interface PaginatedPatients {

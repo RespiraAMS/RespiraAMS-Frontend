@@ -17,6 +17,15 @@ export interface PaginatedPathogens {
     items: PathogenItem[];
 }
 
+export interface PathogenLookupItem {
+    id: string;
+    name: string;
+}
+
+export interface PathogenListResponse {
+    pathogens: PathogenLookupItem[];
+}
+
 export interface CreatePathogenRequest {
     name: string;
     description: string;

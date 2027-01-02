@@ -333,6 +333,7 @@
             },
             "validation": {
                 "nameRequired": "Vui lòng nhập tên tác nhân!",
+                "nameDuplicate": "Tên tác nhân đã tồn tại.",
                 "descriptionRequired": "Vui lòng nhập mô tả!"
             },
             "table": {
@@ -1174,6 +1175,9 @@
                 "colFullName": "Họ và tên",
                 "colDobAge": "Ngày sinh / Tuổi",
                 "colGender": "Giới tính",
+                "colAdmissionTime": "Thời gian nhập viện",
+                "colTreatmentDuration": "Thời gian điều trị",
+                "treatmentDays": "{count} ngày",
                 "colStatus": "Trạng thái",
                 "ageYears": "({age} tuổi)",
                 "empty": "Không tìm thấy dữ liệu bệnh nhân.",
@@ -1375,8 +1379,10 @@
                     "healthInsuranceCard": "Thẻ BHYT:",
                     "healthInsuranceCardShort": "Số BHYT",
                     "copyHealthInsuranceCard": "Sao chép số thẻ BHYT",
-                    "admission": "Nhập viện:",
-                    "discharge": "Xuất viện:"
+                    "admission": "Thời gian nhập viện:",
+                    "discharge": "Xuất viện:",
+                    "treatmentDuration": "Thời gian điều trị:",
+                    "treatmentDays": "{count} ngày"
                 },
                 "biometrics": {
                     "title": "Chỉ số sinh trắc",

@@ -18,7 +18,7 @@ import {
 
 import { PathogensTable } from "./PathogensTable";
 import { PathogenForm } from "./PathogenForm";
-import { usePathogenMutations } from "../queries";
+import { useAllPathogens, usePathogenMutations } from "../queries";
 import { type PathogenItem, type CreatePathogenRequest, type UpdatePathogenRequest } from "../types";
 import { TableSearchInput } from "../../components/TableSearchInput";
 
@@ -36,6 +36,10 @@ export function PathogensView({ readOnly = false }: PathogensViewProps) {
 	const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
 	const { createMutation, updateMutation, deleteMutation } = usePathogenMutations();
+	const {
+		data: existingPathogens = [],
+		isLoading: isExistingPathogensLoading,
+	} = useAllPathogens();
 
 	const openCreate = () => {
 		setSelected(null);
@@ -132,9 +136,14 @@ export function PathogensView({ readOnly = false }: PathogensViewProps) {
 							{modalMode && (
 								<PathogenForm
 									initialData={selected}
+									existingPathogens={existingPathogens}
 									onSubmit={handleFormSubmit}
 									onCancel={closeModal}
-									isPending={createMutation.isPending || updateMutation.isPending}
+									isPending={
+										createMutation.isPending ||
+										updateMutation.isPending ||
+										isExistingPathogensLoading
+									}
 								/>
 							)}
 						</DialogContent>

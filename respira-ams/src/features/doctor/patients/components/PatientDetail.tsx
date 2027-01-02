@@ -308,6 +308,22 @@ export function PatientDetail({ id, isHeadDepartmentDoctor = false }: PatientDet
 	});
 	const notDischargedLabel = tDetail("notDischarged");
 
+	const admissionDate = new Date(patient.admission);
+	const treatmentEndDate = patient.discharge
+		? new Date(patient.discharge)
+		: new Date();
+	const treatmentDurationDays =
+		!Number.isNaN(admissionDate.getTime()) &&
+		!Number.isNaN(treatmentEndDate.getTime())
+			? Math.max(
+					0,
+					Math.floor(
+						(treatmentEndDate.getTime() - admissionDate.getTime()) /
+							86400000
+					)
+				)
+			: null;
+
 	const handleUpdateSubmit = (data: UpdatePatientRequest) => {
 		updateMutation.mutate(
 			{ id, data },
@@ -571,6 +587,18 @@ export function PatientDetail({ id, isHeadDepartmentDoctor = false }: PatientDet
 								notDischargedLabel,
 								locale
 							)}
+						</span>
+					</div>
+					<div className="flex items-center justify-between sm:justify-start gap-2 bg-muted/50 dark:bg-muted/30 px-3.5 py-2 rounded-lg border border-border">
+						<span className="text-muted-foreground">
+							{tDetail("meta.treatmentDuration")}
+						</span>
+						<span className="font-semibold text-foreground">
+							{treatmentDurationDays !== null
+								? tDetail("meta.treatmentDays", {
+										count: treatmentDurationDays,
+									})
+								: notDischargedLabel}
 						</span>
 					</div>
 				</div>
